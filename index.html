@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniDocStructBench</title>
+<meta name="description" content="Document layout detection scored for document translation: ten public models, two public test sets, rules fixed before scoring, every failure type audited by hand.">
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1d1f22; --muted: #5d636b; --line: #e3e5e8; --accent: #1f6feb;
+  --accent-soft: rgba(31,111,235,.12); --bar: #2f81f7; --row-hi: #f3f6fb; --chip: #eef1f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1216; --surface: #161a20; --text: #e7eaee; --muted: #9aa3ad; --line: #2a3038; --accent: #6ea8fe;
+    --accent-soft: rgba(110,168,254,.16); --bar: #4c8df6; --row-hi: #1b2129; --chip: #222830;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #161a20; --text: #e7eaee; --muted: #9aa3ad; --line: #2a3038; --accent: #6ea8fe;
+  --accent-soft: rgba(110,168,254,.16); --bar: #4c8df6; --row-hi: #1b2129; --chip: #222830;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+header h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
+header p.sub { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.links a { background: var(--chip); padding: 4px 10px; border-radius: 999px; font-size: 13px; color: var(--text); }
+.lead { max-width: 820px; margin: 20px 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 18px 0; }
+h2 { font-size: 19px; margin: 34px 0 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.tabs button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; vertical-align: bottom; white-space: normal; min-width: 72px; }
+th.sorted { color: var(--accent); }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+td.model { white-space: normal; min-width: 180px; }
+tbody tr:hover { background: var(--row-hi); }
+tr.svc td { color: var(--muted); font-style: italic; border-top: 2px dashed var(--line); }
+.barcell { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.bar { height: 8px; border-radius: 4px; background: var(--bar); opacity: .85; }
+.main { font-weight: 650; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.fail { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+.fail b { display: block; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+.zh { margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>OmniDocStructBench</h1>
+  <p class="sub">Document layout detection, scored for document translation</p>
+  <div class="links">
+    <a href="https://github.com/omnidocai/OmniDocStructBench">GitHub repository</a>
+    <a href="https://github.com/omnidocai/OmniDocStructBench/blob/main/PROTOCOL_translation.md">Scoring rules</a>
+    <a href="https://github.com/omnidocai/OmniDocStructBench/tree/main/results">All result files</a>
+    <a href="https://omnidoc.top">OmniDoc</a>
+  </div>
+</header>
+
+<p class="lead">Ten public layout models on two public test sets (DocLayNet v1.2 test, 4,999 pages; OmniDocBench, 1,651
+pages). A page counts as <b>translation-ready</b> when a translation pipeline can use its layout boxes to translate every
+text block once, in place, without destroying a table, a formula or a picture. The rules were written down before the
+first score, are the same for every model, and every failure type was checked by hand on drawn pages.</p>
+
+<h2>Leaderboard</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="card"><div class="tbl"><table id="board"></table></div>
+<p class="note" id="tabnote"></p></div>
+
+<h2>What counts as a failure</h2>
+<div class="grid2">
+  <div class="fail"><b>Text block missed</b>that text stays untranslated</div>
+  <div class="fail"><b>Text taken as a picture, table or formula</b>that text stays untranslated</div>
+  <div class="fail"><b>Table, formula or picture taken as text</b>it is sent to translation as prose and destroyed</div>
+  <div class="fail"><b>One box across two columns</b>both columns are translated as one run and typeset across both</div>
+  <div class="fail"><b>Two text boxes over the same text</b>the text is translated and printed twice</div>
+  <div class="fail"><b>Clipped block, wrong reading order</b>reported per model, not part of the ready-page test</div>
+</div>
+<p class="note">Classes are compared by their role in translation (body text, header/footer, kept regions, numbers),
+not by name, so no model is charged for another taxonomy. Each model runs as its project recommends: its documented
+score threshold, batch 1, FP32, its API's own post-processing.</p>
+
+<h2>Audit: is each failure type a real translation problem?</h2>
+<div class="card"><div class="tbl"><table id="audit"></table></div>
+<p class="note">Up to 3 flagged pages per model, test set and failure type (fixed seed), drawn with the annotation and
+the boxes and judged by reviewers from one written brief. Under 70 % real problems marks a type unreliable; that
+happened to version 1's cross-column merges, and version 3 changed the two types the audit called for.</p></div>
+
+<h2>Versions</h2>
+<div class="card">
+<p style="margin-top:0"><b>Version 1</b>, written before any score: the pre-registered result.
+<b>Version 2</b> adds one de-duplication rule for every model (a text box 70 % or more inside a larger one is dropped),
+because MinerU's module removes overlaps and the other model APIs do not.
+<b>Version 3</b> adds the audit's two fixes: a text block counts as covered by its ink rather than its annotated
+area, and a cross-column merge needs two paragraph-sized blocks side by side. The leaderboard shows version 3; all
+three versions are published with every count.</p>
+<p class="note" style="margin-bottom:0">Conventional COCO-style detection scores, speed on a Tesla V100, training-data
+disclosure and licences of every model are in the repository README.</p>
+</div>
+
+<div class="zh">
+<h2>中文说明</h2>
+<p>OmniDocStructBench 按文档翻译的需要给版面检测模型打分。主指标是“可直接翻译的页面比例”：没有漏掉的文字，
+没有把文字当成图或表，没有把表格、公式、图片当成文字，没有一个框跨两栏，没有同一段字两个框。规则在算出第一个分数之前写定，
+对 10 个模型完全相同；每类判错都抽页面人工核对，三个版本和全部审核数字都公开。</p>
+</div>
+
+<footer>
+  Results of <span id="date"></span>. Code Apache-2.0. DocLayNet v1.2 is CDLA-Permissive-1.0; OmniDocBench results are
+  numbers only and none of its pages or annotations are redistributed. Built by <a href="https://omnidoc.top">OmniDoc</a>,
+  which trained none of the models listed.
+</footer>
+</div>
+
+<script>
+const D = {"tables": {"dln": {"rows": [{"model": "MinerU 4.0.12 layout (PP-DocLayoutV2)", "link": "https://github.com/opendatalab/MinerU", "thr": "MinerU's own", "translation_ready_pct": 83.88, "text_lost_pct": 3.27, "missed_pct": 0.53, "text_as_keep_pct": 2.74, "keep_as_text_pct": 5.18, "cross_column_merge_per_100_pages": 0.02, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.18, "order": null}, {"model": "PP-DocLayoutV4", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 82.12, "text_lost_pct": 3.25, "missed_pct": 1.43, "text_as_keep_pct": 2.22, "keep_as_text_pct": 4.0, "cross_column_merge_per_100_pages": 0.02, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.29, "order": null}, {"model": "Docling layout heron", "link": "https://huggingface.co/docling-project/docling-layout-heron", "thr": "0.6", "translation_ready_pct": 83.62, "text_lost_pct": 3.06, "missed_pct": 1.93, "text_as_keep_pct": 2.22, "keep_as_text_pct": 2.99, "cross_column_merge_per_100_pages": 0.22, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.34, "order": null}, {"model": "DocLayout-YOLO (DocStructBench)", "link": "https://github.com/opendatalab/DocLayout-YOLO", "thr": "0.2", "translation_ready_pct": 74.41, "text_lost_pct": 3.02, "missed_pct": 2.0, "text_as_keep_pct": 3.1, "keep_as_text_pct": 8.85, "cross_column_merge_per_100_pages": 0.12, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.46, "order": null}, {"model": "PP-DocLayout_plus-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 76.7, "text_lost_pct": 2.51, "missed_pct": 2.4, "text_as_keep_pct": 1.93, "keep_as_text_pct": 8.59, "cross_column_merge_per_100_pages": 0.1, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.75, "order": null}, {"model": "PP-DocLayoutV3", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 71.29, "text_lost_pct": 4.52, "missed_pct": 4.46, "text_as_keep_pct": 2.68, "keep_as_text_pct": 3.52, "cross_column_merge_per_100_pages": 0.04, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.32, "order": null}, {"model": "Surya 0.16.7 layout", "link": "https://github.com/datalab-to/surya", "thr": "none", "translation_ready_pct": 80.5, "text_lost_pct": 2.46, "missed_pct": 0.66, "text_as_keep_pct": 2.97, "keep_as_text_pct": 5.56, "cross_column_merge_per_100_pages": 0.04, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.8, "order": null}, {"model": "PP-DocLayout-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 70.01, "text_lost_pct": 5.97, "missed_pct": 6.73, "text_as_keep_pct": 4.21, "keep_as_text_pct": 5.08, "cross_column_merge_per_100_pages": 0.14, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.82, "order": null}, {"model": "PP-DocLayout-M", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 29.59, "text_lost_pct": 22.01, "missed_pct": 25.59, "text_as_keep_pct": 8.56, "keep_as_text_pct": 2.94, "cross_column_merge_per_100_pages": 0.22, "duplicate_per_100_pages": 0.0, "clipped_pct": 3.48, "order": null}, {"model": "PP-DocLayout-S", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 27.79, "text_lost_pct": 16.48, "missed_pct": 31.95, "text_as_keep_pct": 3.22, "keep_as_text_pct": 6.35, "cross_column_merge_per_100_pages": 0.64, "duplicate_per_100_pages": 0.0, "clipped_pct": 2.11, "order": null}], "service": {"model": "PP-DocLayoutV4, our service (not ranked)", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 81.62, "text_lost_pct": 3.35, "missed_pct": 1.5, "text_as_keep_pct": 2.33, "keep_as_text_pct": 3.98, "cross_column_merge_per_100_pages": 0.02, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.34, "order": null}}, "odb": {"rows": [{"model": "MinerU 4.0.12 layout (PP-DocLayoutV2)", "link": "https://github.com/opendatalab/MinerU", "thr": "MinerU's own", "translation_ready_pct": 86.61, "text_lost_pct": 0.78, "missed_pct": 0.92, "text_as_keep_pct": 1.17, "keep_as_text_pct": 5.84, "cross_column_merge_per_100_pages": 0.67, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.66, "order": 85.95}, {"model": "PP-DocLayoutV4", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 85.04, "text_lost_pct": 1.03, "missed_pct": 1.22, "text_as_keep_pct": 1.09, "keep_as_text_pct": 2.56, "cross_column_merge_per_100_pages": 0.3, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.95, "order": 90.43}, {"model": "Docling layout heron", "link": "https://huggingface.co/docling-project/docling-layout-heron", "thr": "0.6", "translation_ready_pct": 66.87, "text_lost_pct": 4.78, "missed_pct": 5.0, "text_as_keep_pct": 4.76, "keep_as_text_pct": 3.38, "cross_column_merge_per_100_pages": 0.18, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.72, "order": null}, {"model": "DocLayout-YOLO (DocStructBench)", "link": "https://github.com/opendatalab/DocLayout-YOLO", "thr": "0.2", "translation_ready_pct": 75.17, "text_lost_pct": 3.27, "missed_pct": 1.86, "text_as_keep_pct": 5.98, "keep_as_text_pct": 8.71, "cross_column_merge_per_100_pages": 0.73, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.71, "order": null}, {"model": "PP-DocLayout_plus-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 73.05, "text_lost_pct": 2.44, "missed_pct": 3.74, "text_as_keep_pct": 2.63, "keep_as_text_pct": 4.27, "cross_column_merge_per_100_pages": 0.73, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.42, "order": null}, {"model": "PP-DocLayoutV3", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 70.26, "text_lost_pct": 2.81, "missed_pct": 6.1, "text_as_keep_pct": 0.93, "keep_as_text_pct": 2.53, "cross_column_merge_per_100_pages": 0.12, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.82, "order": 87.69}, {"model": "Surya 0.16.7 layout", "link": "https://github.com/datalab-to/surya", "thr": "none", "translation_ready_pct": 56.09, "text_lost_pct": 10.27, "missed_pct": 2.66, "text_as_keep_pct": 15.56, "keep_as_text_pct": 9.22, "cross_column_merge_per_100_pages": 2.18, "duplicate_per_100_pages": 0.0, "clipped_pct": 3.08, "order": 70.09}, {"model": "PP-DocLayout-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 58.15, "text_lost_pct": 7.34, "missed_pct": 10.44, "text_as_keep_pct": 3.84, "keep_as_text_pct": 3.33, "cross_column_merge_per_100_pages": 0.73, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.61, "order": null}, {"model": "PP-DocLayout-M", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 26.83, "text_lost_pct": 40.86, "missed_pct": 34.66, "text_as_keep_pct": 15.34, "keep_as_text_pct": 1.3, "cross_column_merge_per_100_pages": 1.88, "duplicate_per_100_pages": 0.0, "clipped_pct": 3.23, "order": null}, {"model": "PP-DocLayout-S", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 17.38, "text_lost_pct": 33.3, "missed_pct": 37.87, "text_as_keep_pct": 9.63, "keep_as_text_pct": 1.81, "cross_column_merge_per_100_pages": 0.61, "duplicate_per_100_pages": 0.0, "clipped_pct": 2.7, "order": null}], "service": {"model": "PP-DocLayoutV4, our service (not ranked)", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 84.86, "text_lost_pct": 1.03, "missed_pct": 1.24, "text_as_keep_pct": 1.09, "keep_as_text_pct": 2.58, "cross_column_merge_per_100_pages": 0.24, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.03, "order": 90.29}}, "odb_nodsb": {"rows": [{"model": "MinerU 4.0.12 layout (PP-DocLayoutV2)", "link": "https://github.com/opendatalab/MinerU", "thr": "MinerU's own", "translation_ready_pct": 85.42, "text_lost_pct": 0.86, "missed_pct": 0.97, "text_as_keep_pct": 1.25, "keep_as_text_pct": 6.31, "cross_column_merge_per_100_pages": 0.74, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.68, "order": 85.55}, {"model": "PP-DocLayoutV4", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 83.79, "text_lost_pct": 1.13, "missed_pct": 1.28, "text_as_keep_pct": 1.15, "keep_as_text_pct": 2.77, "cross_column_merge_per_100_pages": 0.34, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.99, "order": 90.04}, {"model": "Docling layout heron", "link": "https://huggingface.co/docling-project/docling-layout-heron", "thr": "0.6", "translation_ready_pct": 64.35, "text_lost_pct": 5.34, "missed_pct": 5.23, "text_as_keep_pct": 5.08, "keep_as_text_pct": 3.61, "cross_column_merge_per_100_pages": 0.2, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.79, "order": null}, {"model": "DocLayout-YOLO (DocStructBench)", "link": "https://github.com/opendatalab/DocLayout-YOLO", "thr": "0.2", "translation_ready_pct": 73.13, "text_lost_pct": 3.65, "missed_pct": 1.94, "text_as_keep_pct": 6.38, "keep_as_text_pct": 9.4, "cross_column_merge_per_100_pages": 0.74, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.72, "order": null}, {"model": "PP-DocLayout_plus-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 70.76, "text_lost_pct": 2.73, "missed_pct": 3.97, "text_as_keep_pct": 2.8, "keep_as_text_pct": 4.61, "cross_column_merge_per_100_pages": 0.81, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.44, "order": null}, {"model": "PP-DocLayoutV3", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 68.8, "text_lost_pct": 3.07, "missed_pct": 6.34, "text_as_keep_pct": 0.97, "keep_as_text_pct": 2.75, "cross_column_merge_per_100_pages": 0.14, "duplicate_per_100_pages": 0.0, "clipped_pct": 0.85, "order": 86.81}, {"model": "Surya 0.16.7 layout", "link": "https://github.com/datalab-to/surya", "thr": "none", "translation_ready_pct": 53.61, "text_lost_pct": 11.51, "missed_pct": 2.83, "text_as_keep_pct": 16.48, "keep_as_text_pct": 9.79, "cross_column_merge_per_100_pages": 2.36, "duplicate_per_100_pages": 0.0, "clipped_pct": 3.21, "order": 70.45}, {"model": "PP-DocLayout-L", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 55.1, "text_lost_pct": 7.99, "missed_pct": 10.96, "text_as_keep_pct": 4.08, "keep_as_text_pct": 3.59, "cross_column_merge_per_100_pages": 0.81, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.66, "order": null}, {"model": "PP-DocLayout-M", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 23.97, "text_lost_pct": 44.71, "missed_pct": 36.14, "text_as_keep_pct": 16.39, "keep_as_text_pct": 1.39, "cross_column_merge_per_100_pages": 2.03, "duplicate_per_100_pages": 0.0, "clipped_pct": 3.22, "order": null}, {"model": "PP-DocLayout-S", "link": "https://github.com/PaddlePaddle/PaddleX", "thr": "0.5", "translation_ready_pct": 15.26, "text_lost_pct": 36.41, "missed_pct": 39.28, "text_as_keep_pct": 10.25, "keep_as_text_pct": 1.94, "cross_column_merge_per_100_pages": 0.68, "duplicate_per_100_pages": 0.0, "clipped_pct": 2.65, "order": null}], "service": {"model": "PP-DocLayoutV4, our service (not ranked)", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "thr": "0.5", "translation_ready_pct": 83.66, "text_lost_pct": 1.14, "missed_pct": 1.3, "text_as_keep_pct": 1.15, "keep_as_text_pct": 2.8, "cross_column_merge_per_100_pages": 0.27, "duplicate_per_100_pages": 0.0, "clipped_pct": 1.08, "order": 89.89}}, "mean": {"rows": [{"model": "MinerU 4.0.12 layout (PP-DocLayoutV2)", "link": "https://github.com/opendatalab/MinerU", "dln": 83.88, "odb": 86.61, "mean": 85.25}, {"model": "PP-DocLayoutV4", "link": "https://github.com/omnidocai/PP-DocLayoutV4-ONNX", "dln": 82.12, "odb": 85.04, "mean": 83.58}, {"model": "Docling layout heron", "link": "https://huggingface.co/docling-project/docling-layout-heron", "dln": 83.62, "odb": 66.87, "mean": 75.25}, {"model": "DocLayout-YOLO (DocStructBench)", "link": "https://github.com/opendatalab/DocLayout-YOLO", "dln": 74.41, "odb": 75.17, "mean": 74.79}, {"model": "PP-DocLayout_plus-L", "link": "https://github.com/PaddlePaddle/PaddleX", "dln": 76.7, "odb": 73.05, "mean": 74.88}, {"model": "PP-DocLayoutV3", "link": "https://github.com/PaddlePaddle/PaddleX", "dln": 71.29, "odb": 70.26, "mean": 70.78}, {"model": "Surya 0.16.7 layout", "link": "https://github.com/datalab-to/surya", "dln": 80.5, "odb": 56.09, "mean": 68.3}, {"model": "PP-DocLayout-L", "link": "https://github.com/PaddlePaddle/PaddleX", "dln": 70.01, "odb": 58.15, "mean": 64.08}, {"model": "PP-DocLayout-M", "link": "https://github.com/PaddlePaddle/PaddleX", "dln": 29.59, "odb": 26.83, "mean": 28.21}, {"model": "PP-DocLayout-S", "link": "https://github.com/PaddlePaddle/PaddleX", "dln": 27.79, "odb": 17.38, "mean": 22.59}]}}, "cols": [["translation_ready_pct", "Translation-ready pages %", true], ["text_lost_pct", "Text lost %", false], ["missed_pct", "Blocks missed %", false], ["text_as_keep_pct", "Text as picture/table %", false], ["keep_as_text_pct", "Table/formula as text %", false], ["cross_column_merge_per_100_pages", "Cross-column merges /100 p.", false], ["duplicate_per_100_pages", "Duplicate boxes /100 p.", false], ["clipped_pct", "Clipped %", false]], "audit": [{"type": "text block missed", "v1": [225, 4, 27], "v3": [123, 4, 20]}, {"type": "text taken as picture / table / formula", "v1": [219, 57, 14], "v3": null}, {"type": "table / formula / picture taken as text", "v1": [118, 9, 6], "v3": null}, {"type": "one box across two columns", "v1": [23, 0, 73], "v3": [52, 0, 8]}, {"type": "two text boxes over the same text", "v1": [131, 0, 2], "v3": null}], "date": "2026-11-30"};
+document.getElementById("date").textContent = D.date;
+const TABS = [["mean", "Overall (mean of both sets)"], ["dln", "DocLayNet test"], ["odb", "OmniDocBench"],
+              ["odb_nodsb", "OmniDocBench without docstructbench_* pages"]];
+const NOTES = {
+  mean: "Translation-ready pages, version 3 rules; ranked by the mean of DocLayNet and OmniDocBench.",
+  dln: "4,999 pages; text lost is measured by area (the annotation has no text).",
+  odb: "1,651 pages; text lost is measured in characters. Reading order: share of pages whose text blocks the model orders exactly as the annotation (only for models that output an order).",
+  odb_nodsb: "OmniDocBench without its 170 docstructbench_* pages, the source of DocLayout-YOLO's training data."
+};
+let tab = "mean", sortKey = null, sortAsc = false;
+const fmt = v => v === null || v === undefined ? "–" : v.toFixed(2);
+function tabs() {
+  const el = document.getElementById("tabs"); el.innerHTML = "";
+  TABS.forEach(([k, label]) => {
+    const b = document.createElement("button"); b.textContent = label; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", k === tab); b.onclick = () => { tab = k; sortKey = null; render(); }; el.appendChild(b);
+  });
+}
+function link(r) { return `<a href="${r.link}" target="_blank" rel="noopener">${r.model}</a>`; }
+function render() {
+  tabs();
+  document.getElementById("tabnote").textContent = NOTES[tab];
+  const t = document.getElementById("board");
+  let cols, rows, main;
+  if (tab === "mean") {
+    cols = [["mean", "Mean %", true], ["dln", "DocLayNet %", false], ["odb", "OmniDocBench %", false]]; main = "mean";
+    rows = D.tables.mean.rows.slice();
+  } else {
+    cols = D.cols.map(c => [c[0], c[1], c[2]]).concat([["order", "Pages in reading order %", false]]);
+    main = "translation_ready_pct"; rows = D.tables[tab].rows.slice();
+  }
+  const key = sortKey || main;
+  const better = k => !["text_lost_pct", "missed_pct", "text_as_keep_pct", "keep_as_text_pct",
+    "cross_column_merge_per_100_pages", "duplicate_per_100_pages", "clipped_pct"].includes(k);
+  const asc = sortKey ? sortAsc : !better(key);
+  rows.sort((a, b) => { const x = a[key] ?? -1, y = b[key] ?? -1; return asc ? x - y : y - x; });
+  const max = Math.max(...rows.map(r => r[main]));
+  let h = "<thead><tr><th>#</th><th>Model</th>" + (tab === "mean" ? "" : "<th>Threshold</th>") +
+    cols.map(([k, l]) => `<th data-k="${k}" class="${k === key ? "sorted" : ""}">${l}${k === key ? (asc ? " ▲" : " ▼") : ""}</th>`).join("") +
+    "</tr></thead><tbody>";
+  rows.forEach((r, i) => {
+    h += `<tr><td>${i + 1}</td><td class="model">${link(r)}</td>` + (tab === "mean" ? "" : `<td>${r.thr}</td>`) +
+      cols.map(([k]) => k === main
+        ? `<td><div class="barcell"><div class="bar" style="width:${Math.max(4, 90 * r[k] / max)}px"></div><span class="main">${fmt(r[k])}</span></div></td>`
+        : `<td>${fmt(r[k])}</td>`).join("") + "</tr>";
+  });
+  if (tab !== "mean") {
+    const s = D.tables[tab].service;
+    h += `<tr class="svc"><td></td><td class="model">${s.model}</td><td>${s.thr}</td>` +
+      cols.map(([k]) => `<td>${fmt(s[k])}</td>`).join("") + "</tr>";
+  }
+  t.innerHTML = h + "</tbody>";
+  t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = !better(k); } render();
+  });
+}
+function audit() {
+  let h = "<thead><tr><th>Failure type</th><th></th><th>Version 1: real / annotation / artefact</th><th>Real</th>" +
+    "<th>Version 3 re-audit</th><th>Real</th></tr></thead><tbody>";
+  D.audit.forEach(a => {
+    const p = x => (100 * x[0] / (x[0] + x[1] + x[2])).toFixed(1) + " %";
+    h += `<tr><td class="model">${a.type}</td><td></td><td>${a.v1.join(" / ")}</td><td>${p(a.v1)}</td>` +
+      (a.v3 ? `<td>${a.v3.join(" / ")}</td><td>${p(a.v3)}</td>` : "<td>unchanged</td><td></td>") + "</tr>";
+  });
+  document.getElementById("audit").innerHTML = h + "</tbody>";
+}
+render(); audit();
+</script>
+</body>
+</html>

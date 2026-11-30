@@ -1,0 +1,190 @@
+# OmniDocStructBench
+
+Document layout detection, scored for **document translation**. Ten public layout models, two public test sets,
+one set of rules written down before the first number, and every kind of failure checked by hand on the page.
+
+Results of 2026-11-30. Code: Apache-2.0. Leaderboard page: https://omnidocai.github.io/OmniDocStructBench/
+
+## Leaderboard: translation-ready pages
+
+A page is *translation-ready* when its layout boxes let a translation pipeline translate every text block once,
+in place, without destroying a table, a formula or a picture: no text block missed, no text taken as a picture /
+table / formula, no table / formula / picture taken as text, no box running across two columns, no two text
+boxes over the same text. Ranked by the mean of the two test sets.
+
+| # | model | DocLayNet test (4,999 p.) | OmniDocBench (1,651 p.) | OmniDocBench without the 170 docstructbench_* pages | text lost, OmniDocBench (characters) | reading order, OmniDocBench (pages fully in order) |
+|---|---|---|---|---|---|---|
+| 1 | [MinerU 4.0.12 layout (PP-DocLayoutV2)](https://github.com/opendatalab/MinerU) | 83.88 % | 86.61 % | 85.42 % | 0.78 % | 85.95 % |
+| 2 | [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4-ONNX) | 82.12 % | 85.04 % | 83.79 % | 1.03 % | 90.43 % |
+| 3 | [Docling layout heron](https://huggingface.co/docling-project/docling-layout-heron) | 83.62 % | 66.87 % | 64.35 % | 4.78 % | no order output |
+| 4 | [PP-DocLayout_plus-L](https://github.com/PaddlePaddle/PaddleX) | 76.70 % | 73.05 % | 70.76 % | 2.44 % | no order output |
+| 5 | [DocLayout-YOLO (DocStructBench)](https://github.com/opendatalab/DocLayout-YOLO) | 74.41 % | 75.17 % | 73.13 % | 3.27 % | no order output |
+| 6 | [PP-DocLayoutV3](https://github.com/PaddlePaddle/PaddleX) | 71.29 % | 70.26 % | 68.80 % | 2.81 % | 87.69 % |
+| 7 | [Surya 0.16.7 layout](https://github.com/datalab-to/surya) | 80.50 % | 56.09 % | 53.61 % | 10.27 % | 70.09 % |
+| 8 | [PP-DocLayout-L](https://github.com/PaddlePaddle/PaddleX) | 70.01 % | 58.15 % | 55.10 % | 7.34 % | no order output |
+| 9 | [PP-DocLayout-M](https://github.com/PaddlePaddle/PaddleX) | 29.59 % | 26.83 % | 23.97 % | 40.86 % | no order output |
+| 10 | [PP-DocLayout-S](https://github.com/PaddlePaddle/PaddleX) | 27.79 % | 17.38 % | 15.26 % | 33.30 % | no order output |
+
+Not ranked: PP-DocLayoutV4 as our own layout service returns it (its post-processing removes boxes nested in
+other text boxes): DocLayNet 81.62 %, OmniDocBench 84.86 %,
+without the docstructbench_* pages 83.66 %. The other projects' own pipelines were not run.
+
+Each model runs as its project recommends: the score threshold of its documentation, batch 1, FP32, its own
+post-processing as its API applies it. The scores above are version 3 of the rules (below); the full tables with
+every failure count are in [results/translation_v3_board.md](results/translation_v3_board.md).
+
+## Why not mAP
+
+COCO mAP scores each test set's own labelling conventions: Title against Section-header, one box per list item
+against one per list, box tightness up to IoU 0.95, a page footer weighted like body text. A translation pipeline
+does not care about those. It cares about the failures in the table below, most of which mAP charges little or
+nothing. The conventional numbers are still given, further down.
+
+| failure | what the reader of the translation gets |
+|---|---|
+| text block missed | that text stays untranslated |
+| text taken as a picture / table / formula | that text stays untranslated |
+| table / formula / picture taken as text | it is sent to translation as prose and destroyed |
+| one box across two columns | the two columns are translated as one run and typeset across both |
+| two text boxes over the same text | that text is translated and printed twice |
+| a box cutting part of a block (clipped) | the cut characters are lost |
+| wrong reading order | text in the wrong order |
+
+Classes are compared by their role in translation (body text, header/footer, kept regions, numbers), not by
+name, so no model is charged for another taxonomy. The roles of every label are in [mappings/roles.json](mappings/roles.json).
+
+## How the rules were kept honest
+
+1. **Written first.** [PROTOCOL_translation.md](PROTOCOL_translation.md) (version 1) was committed on 2026-11-30 before any
+   translation score was computed. The ground truth scored as if it were a model must come out clean; this self-test
+   found two OmniDocBench group boxes wrongly treated as masks, which was corrected before any model was scored.
+2. **One rule for everyone.** All ten models are scored by the same code and roles.
+3. **Checked by hand.** For every model, test set and failure type, up to 3 flagged pages (fixed seed) were drawn
+   with the annotation and the boxes and judged by reviewers working from one written brief: real problem,
+   annotation error, or artefact of the measure. A type with under 70 % real problems is unreliable.
+4. **Changes are versions, all published.** Version 1 is the pre-registered result. Version 2 adds one
+   de-duplication rule for every model (drop a text box 70 % or more inside a larger one): MinerU's module already
+   removes overlaps, the other APIs do not. Version 3 adds the two fixes the audit called for: a text block counts
+   as covered by its ink (glyph pixels) rather than its annotated area, and a cross-column merge needs two
+   paragraph-sized side-by-side blocks. Version 3's two changed types were audited again.
+
+| failure type | audit of version 1 (298 pages): real / annotation / artefact | real share | version 3 re-audit (112 pages) | real share |
+|---|---|---|---|---|
+| text block missed | 225 / 4 / 27 | 87.9 % | 123 / 4 / 20 | 83.7 % |
+| text taken as picture / table / formula | 219 / 57 / 14 | 75.5 % | unchanged | |
+| table / formula / picture taken as text | 118 / 9 / 6 | 88.7 % | unchanged | |
+| one box across two columns | 23 / 0 / 73 | 24.0 % | 52 / 0 / 8 | 86.7 % |
+| two text boxes over the same text | 131 / 0 / 2 | 98.5 % | unchanged | |
+
+Translation-ready pages under each version (DocLayNet / OmniDocBench):
+
+| model | version 1 | version 2 | version 3 |
+|---|---|---|---|
+| MinerU 4.0.12 layout (PP-DocLayoutV2) | 82.78 / 81.71 | 83.06 / 81.89 | 83.88 / 86.61 |
+| PP-DocLayoutV4 | 74.99 / 72.62 | 81.36 / 81.41 | 82.12 / 85.04 |
+| Docling layout heron | 65.87 / 34.10 | 82.46 / 59.24 | 83.62 / 66.87 |
+| PP-DocLayout_plus-L | 60.11 / 46.94 | 75.24 / 65.48 | 76.70 / 73.05 |
+| DocLayout-YOLO (DocStructBench) | 33.41 / 26.17 | 73.73 / 72.02 | 74.41 / 75.17 |
+| PP-DocLayoutV3 | 70.49 / 65.96 | 70.55 / 65.96 | 71.29 / 70.26 |
+| Surya 0.16.7 layout | 79.66 / 49.49 | 79.80 / 51.00 | 80.50 / 56.09 |
+| PP-DocLayout-L | 52.43 / 38.70 | 68.55 / 51.97 | 70.01 / 58.15 |
+| PP-DocLayout-M | 24.66 / 19.62 | 28.97 / 24.77 | 29.59 / 26.83 |
+| PP-DocLayout-S | 23.92 / 14.54 | 27.45 / 16.05 | 27.79 / 17.38 |
+
+Version 1's cross-column merges were 24 % real problems (a label and its value on one line, run-in headings,
+vertical text, rotated pages) and are marked unreliable for version 1.
+
+## Conventional metrics, for reference
+
+COCO-style detection under [PROTOCOL.md](PROTOCOL.md): pycocotools on DocLayNet's 11 classes, OmniDocBench's
+official layout evaluation on its 10 classes. *Common classes* averages only the classes a model's published
+label set can produce; the 11-class figure scores a class the model lacks as 0.
+
+| model | DocLayNet mAP | DocLayNet mAP, common classes | lacks | OmniDocBench mAP | OmniDocBench mAP, common classes |
+|---|---|---|---|---|---|
+| MinerU 4.0.12 layout (PP-DocLayoutV2) | 30.37 | 33.40 | List-item | 39.25 | 43.61 |
+| PP-DocLayoutV4 | 29.37 | 32.31 | List-item | 40.09 | 44.55 |
+| Docling layout heron | 68.89 | 68.89 | - | 35.10 | 50.15 |
+| PP-DocLayout_plus-L | 29.22 | 32.14 | List-item | 34.89 | 43.62 |
+| DocLayout-YOLO (DocStructBench) | 30.60 | 37.40 | List-item, Title | 51.16 | 51.16 |
+| PP-DocLayoutV3 | 31.70 | 34.87 | List-item | 40.22 | 44.69 |
+| Surya 0.16.7 layout | 47.08 | 51.79 | Title | 16.85 | 24.07 |
+| PP-DocLayout-L | 26.23 | 28.85 | List-item | 36.19 | 40.21 |
+| PP-DocLayout-M | 19.68 | 21.65 | List-item | 27.03 | 30.04 |
+| PP-DocLayout-S | 19.96 | 21.96 | List-item | 26.02 | 28.91 |
+
+## Speed (bare model)
+
+Tesla V100-SXM2-16GB, batch 1, 470 pages, median of 3 interleaved rounds; timed per page: file decode,
+pre-processing, model and the project's own post-processing, at its recommended threshold.
+
+| model | pages/s | peak VRAM MiB | precision | input |
+|---|---|---|---|---|
+| PP-DocLayout-S | 32.93 | 422 | FP32 (Paddle Inference) | 480x480 |
+| PP-DocLayout-M | 28.31 | 490 | FP32 (Paddle Inference) | 640x640 |
+| PP-DocLayout-L | 21.61 | 714 | FP32 (Paddle Inference) | 640x640 |
+| DocLayout-YOLO (DocStructBench) | 18.60 | 736 | FP32 | 1024 long side (letterbox) |
+| Docling layout heron | 17.11 | 722 | FP32 | 640x640 |
+| PP-DocLayoutV4 | 16.94 | 800 | FP32 | 800x800 (cubic) |
+| PP-DocLayout_plus-L | 13.56 | 798 | FP32 (Paddle Inference) | 800x800 |
+| MinerU 4.0.12 layout (PP-DocLayoutV2) | 11.79 | 816 | FP32 | 800x800 |
+| PP-DocLayoutV3 | 6.39 | 988 | FP32 (Paddle Inference) | 800x800 |
+| Surya 0.16.7 layout | 2.30 | 1000 | FP32 (surya defaults) | 768x768 |
+
+Not compared with the rows above: our deployed PP-DocLayoutV4 engine (AOTInductor package, FP32, batch 16)
+reads 81.03 pages/s on the same card alone.
+
+## Training data and licences
+
+Official sources only; "not disclosed" where a project does not say. A model trained on a test set's training
+split is at home on it (DocLayNet: PP-DocLayout-S/M/L and Docling heron).
+
+| model | DocLayNet in training | OmniDocBench in training | code licence | weights licence |
+|---|---|---|---|---|
+| MinerU 4.0.12 layout (PP-DocLayoutV2) | not disclosed (PP-DocLayoutV2: self-built 20k; weights byte-identical to Baidu's) | not disclosed | MinerU Open Source License | Apache-2.0 (PaddlePaddle PP-DocLayoutV2) |
+| PP-DocLayoutV4 | not disclosed (no official model card or paper) | not disclosed | Apache-2.0 (our decode port) | PaddlePaddle team's terms (redistributed by OmniDoc, N340) |
+| Docling layout heron | yes (incl. train split; arXiv 2509.11720) | not disclosed | transformers Apache-2.0 | Apache-2.0 |
+| PP-DocLayout_plus-L | not disclosed (self-built dataset) | not disclosed | Apache-2.0 | Apache-2.0 |
+| DocLayout-YOLO (DocStructBench) | not disclosed (DocSynth-300K + DocStructBench listed; DocLayNet has separate weights) | not disclosed; 170 OmniDocBench pages are named docstructbench_* (see the column without them) | AGPL-3.0 | Apache-2.0 (HF card) |
+| PP-DocLayoutV3 | not disclosed (in-house 38k; initialised from plus-L) | not disclosed (used as its evaluation set) | Apache-2.0 | Apache-2.0 |
+| Surya 0.16.7 layout | not disclosed (model card empty) | not disclosed | GPL-3.0-or-later | CC BY-NC-SA 4.0 (ModelScope card) |
+| PP-DocLayout-L | yes (same paper) | not disclosed | Apache-2.0 | Apache-2.0 |
+| PP-DocLayout-M | yes (same paper; M/S also trained on L's pseudo-labels) | not disclosed | Apache-2.0 | Apache-2.0 |
+| PP-DocLayout-S | yes (PP-DocLayout paper arXiv 2503.17213 s4.1: images from DocLayNet and PubLayNet) | not disclosed | Apache-2.0 | Apache-2.0 |
+
+## Notes
+
+- **PP-DocLayoutV4**: no released PaddleX version runs it yet; it runs on Paddle Inference with our port of the
+  decode in PaddleX pull request 5244 (no business rules). OmniDoc trained none of these models.
+- **MinerU** is scored through the layout module of MinerU 4.0.12 (PP-DocLayoutV2 weights, byte-identical to
+  Baidu's), including its own overlap handling and per-class thresholds.
+- **PP-DocLayoutV3 and MinerU** run at their default thresholds for the conventional metrics: at 0.001 their
+  post-processing drops high-score boxes (V3 kept 40 of 321 boxes on 20 pages).
+- **Surya** has no score threshold and gives nearly every box confidence 1.0, so its mAP is close to a single
+  precision/recall point. Its weights came from the ModelScope mirror (the official bucket was unreachable) and are
+  CC BY-NC-SA 4.0.
+- **DocLayout-YOLO** is trained on DocStructBench; 170 OmniDocBench pages carry docstructbench_* names, hence the
+  column without them.
+- **OmniDocBench** results are numbers only; no page or annotation of it is redistributed here. DocLayNet v1.2 test
+  is CDLA-Permissive-1.0.
+- Remaining audit artefacts in version 3: blocks with nothing to translate (numbering such as "(2)", math-only
+  lines, barcodes, names and addresses) still count as text.
+
+## Reproduce
+
+- Data: [DocLayNet v1.2](https://github.com/DS4SD/DocLayNet) test split (exported to pages and COCO ground truth by
+  `scripts/export_doclaynet.py`); [OmniDocBench](https://github.com/opendatalab/OmniDocBench) v1.5 with its
+  official evaluation code.
+- Predictions: `scripts/adapter_*.py` (one per model, the project's own API, one page per call) write
+  `pred_<model>_<dataset>.json`.
+- Conventional metrics: `scripts/score_doclaynet.py`, `scripts/score_omnidocbench.py`, `scripts/make_board.py`.
+- Translation track: `TR_DEDUPE=1 TR_V3=1 python scripts/score_translation.py dln|odb MODEL PRED OUT`, then
+  `scripts/make_translation_board.py`; audit pages: `scripts/audit_render.py`.
+- The scripts name the directories of our run (`/data/erase-v100/...`); change them to yours.
+
+## 中文说明
+
+OmniDocStructBench 按**文档翻译**的需要给版面检测模型打分：10 个公开模型，两个公开测试集（DocLayNet、OmniDocBench），
+规则在算出第一个分数之前写定，每一类判错都抽页面人工核对。主指标是“可直接翻译的页面比例”：没有漏掉的文字、没有把文字当成图表、
+没有把表格公式图片当成文字、没有一个框跨两栏、没有同一段字两个框。各版本（v1 事先登记、v2 统一去重、v3 按审核结果修正）和
+全部审核数字都公开在本仓库。
