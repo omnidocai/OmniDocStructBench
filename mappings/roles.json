@@ -1,0 +1,61 @@
+{
+ "_note": "Translation-track roles (PROTOCOL_translation.md v1, 2026-11-30), one per model label. TEXT body text to translate, PERI page header/footer text, KEEP not translated as prose, NUM page/formula numbers, SKIP not scored. Written before any translation-track number.",
+ "paddlex": {
+  "_models": ["pp_doclayout_s", "pp_doclayout_m", "pp_doclayout_l", "pp_doclayout_plus_l", "pp_doclayoutv3", "pp_doclayoutv4", "mineru", "pp_doclayoutv4svc"],
+  "text": "TEXT", "abstract": "TEXT", "content": "TEXT", "reference": "TEXT", "reference_content": "TEXT",
+  "paragraph_title": "TEXT", "doc_title": "TEXT", "figure_title": "TEXT", "table_title": "TEXT", "chart_title": "TEXT",
+  "footnote": "TEXT", "vision_footnote": "TEXT", "aside_text": "TEXT", "vertical_text": "TEXT",
+  "header": "PERI", "footer": "PERI",
+  "image": "KEEP", "chart": "KEEP", "seal": "KEEP", "table": "KEEP", "formula": "KEEP", "display_formula": "KEEP",
+  "algorithm": "KEEP", "header_image": "KEEP", "footer_image": "KEEP",
+  "number": "NUM", "formula_number": "NUM",
+  "inline_formula": "SKIP"
+ },
+ "doclayout_yolo": {
+  "_models": ["doclayout_yolo"],
+  "_abandon": "DocLayout-YOLO's abandon = headers, footers, page numbers, side notes the project discards: PERI",
+  "title": "TEXT", "plain text": "TEXT", "figure_caption": "TEXT", "table_caption": "TEXT", "table_footnote": "TEXT",
+  "abandon": "PERI",
+  "figure": "KEEP", "table": "KEEP", "isolate_formula": "KEEP",
+  "formula_caption": "NUM"
+ },
+ "docling_heron": {
+  "_models": ["docling_heron"],
+  "Text": "TEXT", "List-item": "TEXT", "Caption": "TEXT", "Footnote": "TEXT", "Title": "TEXT", "Section-header": "TEXT",
+  "Document Index": "TEXT", "Key-Value Region": "TEXT",
+  "Page-header": "PERI", "Page-footer": "PERI",
+  "Table": "KEEP", "Picture": "KEEP", "Formula": "KEEP", "Code": "KEEP", "Form": "KEEP",
+  "Checkbox-Selected": "SKIP", "Checkbox-Unselected": "SKIP"
+ },
+ "surya": {
+  "_models": ["surya"],
+  "Text": "TEXT", "TextInlineMath": "TEXT", "SectionHeader": "TEXT", "Caption": "TEXT", "Footnote": "TEXT",
+  "ListItem": "TEXT", "TableOfContents": "TEXT", "Handwriting": "TEXT",
+  "PageHeader": "PERI", "PageFooter": "PERI",
+  "Picture": "KEEP", "Figure": "KEEP", "Table": "KEEP", "Equation": "KEEP", "Code": "KEEP", "Form": "KEEP",
+  "Blank": "SKIP"
+ },
+ "thresholds": {
+  "_note": "operating output: boxes at or above these scores; null = every box in the prediction file",
+  "pp_doclayout_s": 0.5, "pp_doclayout_m": 0.5, "pp_doclayout_l": 0.5, "pp_doclayout_plus_l": 0.5,
+  "pp_doclayoutv3": 0.5, "pp_doclayoutv4": 0.5, "doclayout_yolo": 0.2, "docling_heron": 0.6,
+  "mineru": null, "surya": null,
+  "pp_doclayoutv4svc": 0.5, "_service": "pp_doclayoutv4svc = V4 through our service's post-processing (apply_v4_service_post.py), a separate service row added after the v1 results, not ranked with the bare models"
+ },
+ "gt_doclaynet": {
+  "Text": "TEXT", "List-item": "TEXT", "Caption": "TEXT", "Footnote": "TEXT", "Title": "TEXT", "Section-header": "TEXT",
+  "Page-header": "PERI", "Page-footer": "PERI", "Table": "KEEP", "Picture": "KEEP", "Formula": "KEEP"
+ },
+ "gt_omnidocbench": {
+  "text_block": "TEXT", "title": "TEXT", "figure_caption": "TEXT", "table_caption": "TEXT", "table_footnote": "TEXT",
+  "figure_footnote": "TEXT", "page_footnote": "TEXT", "reference": "TEXT", "code_txt_caption": "TEXT",
+  "equation_explanation": "TEXT",
+  "header": "PERI", "footer": "PERI",
+  "figure": "KEEP", "table": "KEEP", "equation_isolated": "KEEP", "code_txt": "KEEP",
+  "page_number": "NUM", "equation_caption": "NUM",
+  "list_group": "GROUP", "equation_semantic": "GROUP",
+  "abandon": "IGNORE", "text_mask": "IGNORE",
+  "chart_mask": "IGNORE", "table_mask": "IGNORE", "unknown_mask": "IGNORE", "need_mask": "IGNORE",
+  "organic_chemical_formula_mask": "IGNORE", "algorithm_mask": "IGNORE"
+ }
+}

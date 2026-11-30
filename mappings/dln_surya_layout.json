@@ -1,0 +1,19 @@
+{
+ "Blank": null,
+ "Text": "Text",
+ "TextInlineMath": "Text",
+ "Code": "Text",
+ "SectionHeader": "Section-header",
+ "Caption": "Caption",
+ "Footnote": "Footnote",
+ "Equation": "Formula",
+ "ListItem": "List-item",
+ "PageFooter": "Page-footer",
+ "PageHeader": "Page-header",
+ "Picture": "Picture",
+ "Figure": "Picture",
+ "Table": "Table",
+ "Form": null,
+ "TableOfContents": "Text",
+ "Handwriting": "Text"
+}

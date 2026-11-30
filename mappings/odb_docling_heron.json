@@ -1,0 +1,19 @@
+{
+ "Caption": "figure_caption",
+ "Footnote": "abandon",
+ "Formula": "isolate_formula",
+ "List-item": "text",
+ "Page-footer": "abandon",
+ "Page-header": "abandon",
+ "Picture": "figure",
+ "Section-header": "title",
+ "Table": "table",
+ "Text": "text",
+ "Title": "title",
+ "Document Index": "text",
+ "Code": "figure",
+ "Checkbox-Selected": null,
+ "Checkbox-Unselected": null,
+ "Form": null,
+ "Key-Value Region": null
+}

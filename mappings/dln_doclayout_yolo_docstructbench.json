@@ -1,0 +1,12 @@
+{
+ "title": "Section-header",
+ "plain text": "Text",
+ "abandon": "PAGE_NUMBER",
+ "figure": "Picture",
+ "figure_caption": "Caption",
+ "table": "Table",
+ "table_caption": "Caption",
+ "table_footnote": "Footnote",
+ "isolate_formula": "Formula",
+ "formula_caption": null
+}

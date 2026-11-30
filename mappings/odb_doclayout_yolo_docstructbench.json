@@ -1,0 +1,12 @@
+{
+ "title": "title",
+ "plain text": "text",
+ "abandon": "abandon",
+ "figure": "figure",
+ "figure_caption": "figure_caption",
+ "table": "table",
+ "table_caption": "table_caption",
+ "table_footnote": "table_footnote",
+ "isolate_formula": "isolate_formula",
+ "formula_caption": "formula_caption"
+}
