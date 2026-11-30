@@ -1,0 +1,1435 @@
+[
+ {
+  "tag": "pp_doclayout_s",
+  "dln": {
+   "model": "PP-DocLayout-S",
+   "mAP": 19.96,
+   "AP50": 39.08,
+   "F1": 50.84,
+   "P": 67.86,
+   "R": 40.65,
+   "f1_threshold": 0.5,
+   "common_mAP": 21.96,
+   "common_AP50": 42.99,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 22.42,
+    "Footnote": 5.24,
+    "Formula": 11.01,
+    "List-item": 0.0,
+    "Page-footer": 13.92,
+    "Page-header": 12.57,
+    "Picture": 35.19,
+    "Section-header": 15.39,
+    "Table": 49.01,
+    "Text": 47.4,
+    "Title": 7.46
+   },
+   "own_AP": 19.96
+  },
+  "record": {
+   "model": "PP-DocLayout-S",
+   "framework": "paddlex 3.7.2, paddle 3.3.1",
+   "model_dir": "PP-DocLayout-S",
+   "weights_sha256": {
+    "inference.pdiparams": "491c3382d84ca04d2033afbee0c105942ed82fea392bb4a19170646adebe088a"
+   },
+   "labels": [
+    "paragraph_title",
+    "image",
+    "text",
+    "number",
+    "abstract",
+    "content",
+    "figure_title",
+    "formula",
+    "table",
+    "table_title",
+    "reference",
+    "doc_title",
+    "footnote",
+    "header",
+    "algorithm",
+    "footer",
+    "seal",
+    "chart_title",
+    "chart",
+    "formula_number",
+    "header_image",
+    "footer_image",
+    "aside_text"
+   ],
+   "input": "[{'interp': 2, 'keep_ratio': False, 'target_size': [480, 480], 'type': 'Resize'}, {'is_scale': True, 'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'type': 'NormalizeImage'}, {'type': 'Permute'}]",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "PaddleX defaults (layout NMS / unclip / merge as the model's pipeline sets them)",
+   "precision": "FP32 (Paddle Inference)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:12:39",
+   "accuracy_seconds": 181.6,
+   "accuracy_peak_vram_mib": 422
+  },
+  "odb": {
+   "mAP": 26.02,
+   "AP50": 41.21,
+   "AP75": 25.26,
+   "common_mAP": 28.91,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_caption",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 25.7,
+    "text": 46.19,
+    "abandon": 18.21,
+    "figure": 45.99,
+    "figure_caption": 17.69,
+    "table": 59.95,
+    "table_caption": 15.92,
+    "table_footnote": 0.0,
+    "isolate_formula": 24.71,
+    "formula_caption": 5.83
+   },
+   "without_docstructbench_pages": {
+    "mAP": 24.8,
+    "AP50": 39.43,
+    "AP75": 24.3,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "yes (PP-DocLayout paper arXiv 2503.17213 s4.1: images from DocLayNet and PubLayNet)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 32.93,
+   "rounds": [
+    23.52,
+    36.32,
+    32.93
+   ],
+   "peak_vram_mib": 422,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32 (Paddle Inference)",
+   "input": "480x480"
+  }
+ },
+ {
+  "tag": "pp_doclayout_m",
+  "dln": {
+   "model": "PP-DocLayout-M",
+   "mAP": 19.68,
+   "AP50": 37.8,
+   "F1": 49.86,
+   "P": 57.3,
+   "R": 44.12,
+   "f1_threshold": 0.5,
+   "common_mAP": 21.65,
+   "common_AP50": 41.58,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 20.85,
+    "Footnote": 3.76,
+    "Formula": 11.04,
+    "List-item": 0.0,
+    "Page-footer": 6.65,
+    "Page-header": 12.81,
+    "Picture": 37.59,
+    "Section-header": 16.97,
+    "Table": 53.57,
+    "Text": 44.09,
+    "Title": 9.15
+   },
+   "own_AP": 19.68
+  },
+  "record": {
+   "model": "PP-DocLayout-M",
+   "framework": "paddlex 3.7.2, paddle 3.3.1",
+   "model_dir": "PP-DocLayout-M",
+   "weights_sha256": {
+    "inference.pdiparams": "f374bb0269d91ab2eed393a5a2da6d73d98896ac5eeae4f9f585eba19bcbba74"
+   },
+   "labels": [
+    "paragraph_title",
+    "image",
+    "text",
+    "number",
+    "abstract",
+    "content",
+    "figure_title",
+    "formula",
+    "table",
+    "table_title",
+    "reference",
+    "doc_title",
+    "footnote",
+    "header",
+    "algorithm",
+    "footer",
+    "seal",
+    "chart_title",
+    "chart",
+    "formula_number",
+    "header_image",
+    "footer_image",
+    "aside_text"
+   ],
+   "input": "[{'interp': 2, 'keep_ratio': False, 'target_size': [640, 640], 'type': 'Resize'}, {'is_scale': True, 'mean': [0.485, 0.456, 0.406], 'std': [0.229, 0.224, 0.225], 'type': 'NormalizeImage'}, {'type': 'Permute'}]",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "PaddleX defaults (layout NMS / unclip / merge as the model's pipeline sets them)",
+   "precision": "FP32 (Paddle Inference)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:18:27",
+   "accuracy_seconds": 159.8,
+   "accuracy_peak_vram_mib": 490
+  },
+  "odb": {
+   "mAP": 27.03,
+   "AP50": 41.67,
+   "AP75": 26.35,
+   "common_mAP": 30.04,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_caption",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 26.96,
+    "text": 36.25,
+    "abandon": 20.02,
+    "figure": 50.04,
+    "figure_caption": 18.45,
+    "table": 72.02,
+    "table_caption": 17.14,
+    "table_footnote": 0.0,
+    "isolate_formula": 23.42,
+    "formula_caption": 6.02
+   },
+   "without_docstructbench_pages": {
+    "mAP": 25.64,
+    "AP50": 39.54,
+    "AP75": 25.4,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "yes (same paper; M/S also trained on L's pseudo-labels)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 28.31,
+   "rounds": [
+    20.32,
+    31.97,
+    28.31
+   ],
+   "peak_vram_mib": 490,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32 (Paddle Inference)",
+   "input": "640x640"
+  }
+ },
+ {
+  "tag": "pp_doclayout_l",
+  "dln": {
+   "model": "PP-DocLayout-L",
+   "mAP": 26.23,
+   "AP50": 47.86,
+   "F1": 57.35,
+   "P": 55.59,
+   "R": 59.22,
+   "f1_threshold": 0.5,
+   "common_mAP": 28.85,
+   "common_AP50": 52.65,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 29.1,
+    "Footnote": 14.21,
+    "Formula": 16.58,
+    "List-item": 0.0,
+    "Page-footer": 9.78,
+    "Page-header": 11.76,
+    "Picture": 43.82,
+    "Section-header": 23.79,
+    "Table": 66.95,
+    "Text": 58.2,
+    "Title": 14.33
+   },
+   "own_AP": 26.23
+  },
+  "record": {
+   "model": "PP-DocLayout-L",
+   "framework": "paddlex 3.7.2, paddle 3.3.1",
+   "model_dir": "PP-DocLayout-L",
+   "weights_sha256": {
+    "inference.pdiparams": "4df69115349e1e6215629d058e3bc7f087cad7a0d2776ef40c463daf73c38982"
+   },
+   "labels": [
+    "paragraph_title",
+    "image",
+    "text",
+    "number",
+    "abstract",
+    "content",
+    "figure_title",
+    "formula",
+    "table",
+    "table_title",
+    "reference",
+    "doc_title",
+    "footnote",
+    "header",
+    "algorithm",
+    "footer",
+    "seal",
+    "chart_title",
+    "chart",
+    "formula_number",
+    "header_image",
+    "footer_image",
+    "aside_text"
+   ],
+   "input": "[{'interp': 2, 'keep_ratio': False, 'target_size': [640, 640], 'type': 'Resize'}, {'mean': [0.0, 0.0, 0.0], 'norm_type': 'none', 'std': [1.0, 1.0, 1.0], 'type': 'NormalizeImage'}, {'type': 'Permute'}]",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "PaddleX defaults (layout NMS / unclip / merge as the model's pipeline sets them)",
+   "precision": "FP32 (Paddle Inference)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:24:14",
+   "accuracy_seconds": 226.9,
+   "accuracy_peak_vram_mib": 714
+  },
+  "odb": {
+   "mAP": 36.19,
+   "AP50": 54.15,
+   "AP75": 34.94,
+   "common_mAP": 40.21,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_caption",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 39.12,
+    "text": 62.73,
+    "abandon": 23.84,
+    "figure": 60.52,
+    "figure_caption": 30.94,
+    "table": 82.04,
+    "table_caption": 29.7,
+    "table_footnote": 0.0,
+    "isolate_formula": 25.53,
+    "formula_caption": 7.45
+   },
+   "without_docstructbench_pages": {
+    "mAP": 35.48,
+    "AP50": 53.06,
+    "AP75": 34.54,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "yes (same paper)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 21.61,
+   "rounds": [
+    18.62,
+    22.93,
+    21.61
+   ],
+   "peak_vram_mib": 714,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32 (Paddle Inference)",
+   "input": "640x640"
+  }
+ },
+ {
+  "tag": "pp_doclayout_plus_l",
+  "dln": {
+   "model": "PP-DocLayout_plus-L",
+   "mAP": 29.22,
+   "AP50": 52.47,
+   "F1": 59.01,
+   "P": 54.47,
+   "R": 64.39,
+   "f1_threshold": 0.5,
+   "common_mAP": 32.14,
+   "common_AP50": 57.72,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 37.41,
+    "Footnote": 17.54,
+    "Formula": 18.12,
+    "List-item": 0.0,
+    "Page-footer": 7.74,
+    "Page-header": 12.03,
+    "Picture": 50.95,
+    "Section-header": 24.99,
+    "Table": 77.09,
+    "Text": 60.1,
+    "Title": 15.45
+   },
+   "own_AP": 29.22
+  },
+  "record": {
+   "model": "PP-DocLayout_plus-L",
+   "framework": "paddlex 3.7.2, paddle 3.3.1",
+   "model_dir": "PP-DocLayout_plus-L",
+   "weights_sha256": {
+    "inference.pdiparams": "24ca3e2e442164505e250deef59f7ee9a54ea12dd32875c9cd6155d959dc97da"
+   },
+   "labels": [
+    "paragraph_title",
+    "image",
+    "text",
+    "number",
+    "abstract",
+    "content",
+    "figure_title",
+    "formula",
+    "table",
+    "reference",
+    "doc_title",
+    "footnote",
+    "header",
+    "algorithm",
+    "footer",
+    "seal",
+    "chart",
+    "formula_number",
+    "aside_text",
+    "reference_content"
+   ],
+   "input": "[{'interp': 2, 'keep_ratio': False, 'target_size': [800, 800], 'type': 'Resize'}, {'mean': [0.0, 0.0, 0.0], 'norm_type': 'none', 'std': [1.0, 1.0, 1.0], 'type': 'NormalizeImage'}, {'type': 'Permute'}]",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "PaddleX defaults (layout NMS / unclip / merge as the model's pipeline sets them)",
+   "precision": "FP32 (Paddle Inference)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:34:29",
+   "accuracy_seconds": 321.8,
+   "accuracy_peak_vram_mib": 798
+  },
+  "odb": {
+   "mAP": 34.89,
+   "AP50": 49.29,
+   "AP75": 34.45,
+   "common_mAP": 43.62,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 41.65,
+    "text": 65.33,
+    "abandon": 25.38,
+    "figure": 69.06,
+    "figure_caption": 23.64,
+    "table": 91.0,
+    "table_caption": 0.0,
+    "table_footnote": 0.0,
+    "isolate_formula": 26.02,
+    "formula_caption": 6.86
+   },
+   "without_docstructbench_pages": {
+    "mAP": 33.9,
+    "AP50": 47.87,
+    "AP75": 33.62,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (self-built dataset)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 13.56,
+   "rounds": [
+    10.16,
+    13.56,
+    16.68
+   ],
+   "peak_vram_mib": 798,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32 (Paddle Inference)",
+   "input": "800x800"
+  }
+ },
+ {
+  "tag": "pp_doclayoutv3",
+  "dln": {
+   "model": "PP-DocLayoutV3",
+   "mAP": 31.7,
+   "AP50": 50.32,
+   "F1": 65.14,
+   "P": 63.55,
+   "R": 66.81,
+   "f1_threshold": 0.5,
+   "common_mAP": 34.87,
+   "common_AP50": 55.36,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 33.39,
+    "Footnote": 31.58,
+    "Formula": 16.43,
+    "List-item": 0.0,
+    "Page-footer": 23.64,
+    "Page-header": 24.56,
+    "Picture": 39.08,
+    "Section-header": 37.5,
+    "Table": 71.62,
+    "Text": 58.35,
+    "Title": 12.59
+   },
+   "own_AP": 31.7
+  },
+  "record": {
+   "model": "PP-DocLayoutV3",
+   "framework": "paddlex 3.7.2, paddle 3.3.1",
+   "model_dir": "PP-DocLayoutV3",
+   "weights_sha256": {
+    "inference.pdiparams": "70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137"
+   },
+   "labels": [
+    "abstract",
+    "algorithm",
+    "aside_text",
+    "chart",
+    "content",
+    "display_formula",
+    "doc_title",
+    "figure_title",
+    "footer",
+    "footer_image",
+    "footnote",
+    "formula_number",
+    "header",
+    "header_image",
+    "image",
+    "inline_formula",
+    "number",
+    "paragraph_title",
+    "reference",
+    "reference_content",
+    "seal",
+    "table",
+    "text",
+    "vertical_text",
+    "vision_footnote"
+   ],
+   "input": "[{'interp': 2, 'keep_ratio': False, 'target_size': [800, 800], 'type': 'Resize'}, {'mean': [0.0, 0.0, 0.0], 'norm_type': 'none', 'std': [1.0, 1.0, 1.0], 'type': 'NormalizeImage'}, {'type': 'Permute'}]",
+   "low_threshold": 0.5,
+   "retry_threshold": 0.05,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "PaddleX defaults (layout NMS / unclip / merge as the model's pipeline sets them)",
+   "precision": "FP32 (Paddle Inference)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 19:30:17",
+   "accuracy_seconds": 1179.3,
+   "accuracy_peak_vram_mib": 998
+  },
+  "odb": {
+   "mAP": 40.22,
+   "AP50": 49.76,
+   "AP75": 43.61,
+   "common_mAP": 44.69,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_footnote",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 51.01,
+    "text": 66.71,
+    "abandon": 36.28,
+    "figure": 61.73,
+    "figure_caption": 17.36,
+    "table": 92.82,
+    "table_caption": 0.0,
+    "table_footnote": 23.41,
+    "isolate_formula": 37.6,
+    "formula_caption": 15.31
+   },
+   "without_docstructbench_pages": {
+    "mAP": 39.11,
+    "AP50": 48.27,
+    "AP75": 42.35,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (in-house 38k; initialised from plus-L)",
+   "OmniDocBench": "not disclosed (used as its evaluation set)"
+  },
+  "licence": {
+   "code": "Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 6.39,
+   "rounds": [
+    6.39,
+    5.56,
+    8.16
+   ],
+   "peak_vram_mib": 988,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32 (Paddle Inference)",
+   "input": "800x800"
+  }
+ },
+ {
+  "tag": "pp_doclayoutv4",
+  "dln": {
+   "model": "PP-DocLayoutV4",
+   "mAP": 29.37,
+   "AP50": 51.38,
+   "F1": 64.28,
+   "P": 60.53,
+   "R": 68.53,
+   "f1_threshold": 0.5,
+   "common_mAP": 32.31,
+   "common_AP50": 56.52,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 24.24,
+    "Footnote": 24.84,
+    "Formula": 12.78,
+    "List-item": 0.0,
+    "Page-footer": 13.73,
+    "Page-header": 20.86,
+    "Picture": 39.33,
+    "Section-header": 35.37,
+    "Table": 76.48,
+    "Text": 59.23,
+    "Title": 16.2
+   },
+   "own_AP": 29.35
+  },
+  "record": {
+   "model": "PP-DocLayoutV4",
+   "framework": "paddle 3.3.1 Inference (FP32) + v4_compare.py port of PaddleX PR 5244 decode",
+   "model_dir": "PP-DocLayoutV4_infer",
+   "weights_sha256": {
+    "inference.pdiparams": "7d6057d36b99d2f8f8df39e173f10efd5eff512196620c7912b8d29172bc4f88"
+   },
+   "labels": [
+    "abstract",
+    "algorithm",
+    "aside_text",
+    "chart",
+    "content",
+    "display_formula",
+    "doc_title",
+    "figure_title",
+    "footer",
+    "footer_image",
+    "footnote",
+    "formula_number",
+    "header",
+    "header_image",
+    "image",
+    "inline_formula",
+    "number",
+    "paragraph_title",
+    "reference",
+    "reference_content",
+    "seal",
+    "table",
+    "text",
+    "vertical_text",
+    "vision_footnote"
+   ],
+   "input": "800x800 INTER_CUBIC, RGB /255",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "inference.yml draw_threshold",
+   "postprocess": "rectangle layout NMS; reading order (PR 5244) over boxes >= 0.5",
+   "precision": "FP32",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:50:30",
+   "accuracy_seconds": 283.1,
+   "accuracy_peak_vram_mib": 800
+  },
+  "odb": {
+   "mAP": 40.09,
+   "AP50": 51.96,
+   "AP75": 43.25,
+   "common_mAP": 44.55,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_footnote",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 51.17,
+    "text": 71.13,
+    "abandon": 36.63,
+    "figure": 62.56,
+    "figure_caption": 13.81,
+    "table": 91.73,
+    "table_caption": 0.0,
+    "table_footnote": 18.35,
+    "isolate_formula": 41.73,
+    "formula_caption": 13.8
+   },
+   "without_docstructbench_pages": {
+    "mAP": 38.72,
+    "AP50": 49.91,
+    "AP75": 41.74,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (no official model card or paper)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "Apache-2.0 (our decode port)",
+   "weights": "PaddlePaddle team's terms (redistributed by OmniDoc)"
+  },
+  "speed": {
+   "pages_per_s_median": 16.94,
+   "rounds": [
+    17.6,
+    16.2,
+    16.94
+   ],
+   "peak_vram_mib": 800,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.5,
+   "precision": "FP32",
+   "input": "800x800 (cubic)"
+  }
+ },
+ {
+  "tag": "doclayout_yolo",
+  "dln": {
+   "model": "DocLayout-YOLO (DocStructBench)",
+   "mAP": 30.6,
+   "AP50": 48.59,
+   "F1": 65.76,
+   "P": 67.14,
+   "R": 64.43,
+   "f1_threshold": 0.2,
+   "common_mAP": 37.4,
+   "common_AP50": 59.38,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text"
+   ],
+   "lacks": [
+    "List-item",
+    "Title"
+   ],
+   "per_class_AP": {
+    "Caption": 30.83,
+    "Footnote": 0.14,
+    "Formula": 17.84,
+    "List-item": 0.0,
+    "Page-footer": 31.47,
+    "Page-header": 31.51,
+    "Picture": 48.08,
+    "Section-header": 42.4,
+    "Table": 67.83,
+    "Text": 66.5,
+    "Title": 0.0
+   },
+   "own_AP": 30.61
+  },
+  "record": {
+   "model": "DocLayout-YOLO (DocStructBench)",
+   "framework": "doclayout-yolo 0.0.4, torch 2.14.1+cu126",
+   "weights": "doclayout_yolo_docstructbench_imgsz1024.pt",
+   "weights_sha256": "9a2ee0220fe3d9ad31b47e1d9f1282f46959a54e4618fce9cffcc9715b8286e2",
+   "imgsz": 1024,
+   "low_threshold": 0.001,
+   "f1_threshold": 0.2,
+   "f1_threshold_source": "README example conf=0.2",
+   "precision": "FP32",
+   "device": "cuda:0",
+   "labels": [
+    "title",
+    "plain text",
+    "abandon",
+    "figure",
+    "figure_caption",
+    "table",
+    "table_caption",
+    "table_footnote",
+    "isolate_formula",
+    "formula_caption"
+   ],
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 17:57:20",
+   "accuracy_seconds": 333.5,
+   "accuracy_peak_vram_mib": 714
+  },
+  "odb": {
+   "mAP": 51.16,
+   "AP50": 61.92,
+   "AP75": 54.95,
+   "common_mAP": 51.16,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_caption",
+    "table_footnote",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 59.34,
+    "text": 74.68,
+    "abandon": 36.11,
+    "figure": 60.98,
+    "figure_caption": 45.52,
+    "table": 85.34,
+    "table_caption": 49.81,
+    "table_footnote": 49.97,
+    "isolate_formula": 38.33,
+    "formula_caption": 11.54
+   },
+   "without_docstructbench_pages": {
+    "mAP": 49.38,
+    "AP50": 59.49,
+    "AP75": 52.93,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (DocSynth-300K + DocStructBench listed; DocLayNet has separate weights)",
+   "OmniDocBench": "not disclosed; 170 OmniDocBench pages are named docstructbench_* (see the column without them)"
+  },
+  "licence": {
+   "code": "AGPL-3.0",
+   "weights": "Apache-2.0 (HF card)"
+  },
+  "speed": {
+   "pages_per_s_median": 18.6,
+   "rounds": [
+    18.6,
+    18.45,
+    18.78
+   ],
+   "peak_vram_mib": 736,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.2,
+   "precision": "FP32",
+   "input": "1024 long side (letterbox)"
+  }
+ },
+ {
+  "tag": "docling_heron",
+  "dln": {
+   "model": "Docling layout heron",
+   "mAP": 68.89,
+   "AP50": 86.19,
+   "F1": 85.98,
+   "P": 83.75,
+   "R": 88.34,
+   "f1_threshold": 0.6,
+   "common_mAP": 68.89,
+   "common_AP50": 86.19,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "List-item",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [],
+   "per_class_AP": {
+    "Caption": 73.62,
+    "Footnote": 72.81,
+    "Formula": 65.17,
+    "List-item": 79.03,
+    "Page-footer": 52.69,
+    "Page-header": 71.17,
+    "Picture": 78.28,
+    "Section-header": 62.87,
+    "Table": 83.62,
+    "Text": 83.49,
+    "Title": 35.08
+   },
+   "own_AP": 68.9
+  },
+  "record": {
+   "model": "Docling layout heron",
+   "framework": "transformers 5.20.2, torch 2.14.1+cu126",
+   "weights": "docling-layout-heron",
+   "weights_sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+   "labels": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "List-item",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title",
+    "Document Index",
+    "Code",
+    "Checkbox-Selected",
+    "Checkbox-Unselected",
+    "Form",
+    "Key-Value Region"
+   ],
+   "input": "RTDetrImageProcessor 640x640",
+   "low_threshold": 0.001,
+   "f1_threshold": 0.6,
+   "f1_threshold_source": "model card example threshold = 0.6",
+   "precision": "FP32",
+   "weights_licence": "apache-2.0 (model card)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 18:03:04",
+   "accuracy_seconds": 565.9,
+   "accuracy_peak_vram_mib": 722
+  },
+  "odb": {
+   "mAP": 35.1,
+   "AP50": 46.96,
+   "AP75": 36.47,
+   "common_mAP": 50.15,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "isolate_formula",
+    "table",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 50.33,
+    "text": 62.79,
+    "abandon": 28.13,
+    "figure": 66.71,
+    "figure_caption": 27.36,
+    "table": 84.3,
+    "table_caption": 0.0,
+    "table_footnote": 0.0,
+    "isolate_formula": 31.4,
+    "formula_caption": 0.0
+   },
+   "without_docstructbench_pages": {
+    "mAP": 34.22,
+    "AP50": 46.13,
+    "AP75": 35.64,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "yes (incl. train split; arXiv 2509.11720)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "transformers Apache-2.0",
+   "weights": "Apache-2.0"
+  },
+  "speed": {
+   "pages_per_s_median": 17.11,
+   "rounds": [
+    17.08,
+    17.53,
+    17.11
+   ],
+   "peak_vram_mib": 722,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": 0.6,
+   "precision": "FP32",
+   "input": "640x640"
+  }
+ },
+ {
+  "tag": "mineru",
+  "dln": {
+   "model": "MinerU layout (PP-DocLayoutV2, MinerU 4.0.12 pipeline)",
+   "mAP": 30.37,
+   "AP50": 50.83,
+   "F1": 63.19,
+   "P": 59.83,
+   "R": 66.96,
+   "f1_threshold": 0.0,
+   "common_mAP": 33.4,
+   "common_AP50": 55.91,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text",
+    "Title"
+   ],
+   "lacks": [
+    "List-item"
+   ],
+   "per_class_AP": {
+    "Caption": 29.71,
+    "Footnote": 32.92,
+    "Formula": 20.69,
+    "List-item": 0.0,
+    "Page-footer": 18.92,
+    "Page-header": 20.01,
+    "Picture": 38.47,
+    "Section-header": 33.05,
+    "Table": 71.26,
+    "Text": 57.55,
+    "Title": 11.43
+   },
+   "own_AP": 30.36
+  },
+  "record": {
+   "model": "MinerU layout (PP-DocLayoutV2, MinerU 4.0.12 pipeline)",
+   "framework": "mineru 4.0.12 layout module, transformers 5.20.2, torch 2.14.1+cu126",
+   "weights": "PDF-Extract-Kit-1.0/models/Layout/PP-DocLayoutV2",
+   "weights_sha256": "e60f3725aeedc88fd319416ef166bda79171a41516a301c27cab9132dc2739d2",
+   "variant": "default",
+   "class_thresholds_default": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.4,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.5,
+    0.4,
+    0.5,
+    0.5,
+    0.45,
+    0.5,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "class_thresholds_used": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.4,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.4,
+    0.5,
+    0.4,
+    0.5,
+    0.5,
+    0.45,
+    0.5,
+    0.4,
+    0.4,
+    0.5
+   ],
+   "postprocess": "MinerU defaults: use_paddlex_filter_boxes=True, _apply_layout_post_process, reading order head",
+   "precision": "FP32",
+   "code_licence": "MinerU Open Source License (LicenseRef, mineru 4.0.12 METADATA)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 18:12:53",
+   "accuracy_seconds": 674.2,
+   "accuracy_peak_vram_mib": 816
+  },
+  "odb": {
+   "mAP": 39.25,
+   "AP50": 48.71,
+   "AP75": 42.32,
+   "common_mAP": 43.61,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "formula_caption",
+    "isolate_formula",
+    "table",
+    "table_footnote",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 46.37,
+    "text": 67.33,
+    "abandon": 33.89,
+    "figure": 62.92,
+    "figure_caption": 15.09,
+    "table": 92.29,
+    "table_caption": 0.0,
+    "table_footnote": 25.79,
+    "isolate_formula": 35.37,
+    "formula_caption": 13.44
+   },
+   "without_docstructbench_pages": {
+    "mAP": 37.79,
+    "AP50": 46.81,
+    "AP75": 40.79,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (PP-DocLayoutV2: self-built 20k; weights byte-identical to Baidu's)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "MinerU Open Source License",
+   "weights": "Apache-2.0 (PaddlePaddle PP-DocLayoutV2)"
+  },
+  "speed": {
+   "pages_per_s_median": 11.79,
+   "rounds": [
+    11.79,
+    11.87,
+    10.53
+   ],
+   "peak_vram_mib": 816,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": null,
+   "precision": "FP32",
+   "input": "800x800"
+  }
+ },
+ {
+  "tag": "surya",
+  "dln": {
+   "model": "Surya layout (surya-ocr 0.16.7)",
+   "mAP": 47.08,
+   "AP50": 69.06,
+   "F1": 86.27,
+   "P": 87.4,
+   "R": 85.16,
+   "f1_threshold": 0.5,
+   "common_mAP": 51.79,
+   "common_AP50": 75.96,
+   "common_classes": [
+    "Caption",
+    "Footnote",
+    "Formula",
+    "List-item",
+    "Page-footer",
+    "Page-header",
+    "Picture",
+    "Section-header",
+    "Table",
+    "Text"
+   ],
+   "lacks": [
+    "Title"
+   ],
+   "per_class_AP": {
+    "Caption": 47.38,
+    "Footnote": 54.37,
+    "Formula": 53.61,
+    "List-item": 62.13,
+    "Page-footer": 38.76,
+    "Page-header": 37.67,
+    "Picture": 38.6,
+    "Section-header": 49.6,
+    "Table": 68.86,
+    "Text": 66.88,
+    "Title": 0.0
+   },
+   "own_AP": 47.08
+  },
+  "record": {
+   "model": "Surya layout (surya-ocr 0.16.7)",
+   "framework": "surya-ocr 0.16.7, transformers 4.57.6, torch 2.14.1+cu126",
+   "weights": "ModelScope datalab-to/surya_layout",
+   "weights_sha256": "dae53c6e227d20e4241d285dac162c6ff04fa5c63e168a36e667749cb3566936",
+   "labels": [
+    "Blank",
+    "Text",
+    "TextInlineMath",
+    "Code",
+    "SectionHeader",
+    "Caption",
+    "Footnote",
+    "Equation",
+    "ListItem",
+    "PageFooter",
+    "PageHeader",
+    "Picture",
+    "Figure",
+    "Table",
+    "Form",
+    "TableOfContents",
+    "Handwriting"
+   ],
+   "input": "{'height': 768, 'width': 768}, max boxes 100",
+   "low_threshold": null,
+   "f1_threshold": 0.5,
+   "f1_threshold_source": "no threshold in surya; 0.5 on its confidence",
+   "code_licence": "GPL-3.0-or-later",
+   "weights_licence": "cc-by-nc-sa-4.0 (ModelScope card)",
+   "note": "own checkpoint s3://layout/2025_02_18 unreachable; ModelScope mirror used, identity with it not verified",
+   "precision": "FP32 (surya defaults)",
+   "host": "build box, Tesla V100-SXM2-16GB",
+   "python": "3.10.12",
+   "fetched_at": "2026-11-30 18:24:16",
+   "accuracy_seconds": 4565.0,
+   "accuracy_peak_vram_mib": 842
+  },
+  "odb": {
+   "mAP": 16.85,
+   "AP50": 24.62,
+   "AP75": 17.64,
+   "common_mAP": 24.07,
+   "common_classes": [
+    "abandon",
+    "figure",
+    "figure_caption",
+    "isolate_formula",
+    "table",
+    "text",
+    "title"
+   ],
+   "classwise": {
+    "title": 21.18,
+    "text": 30.56,
+    "abandon": 11.62,
+    "figure": 24.4,
+    "figure_caption": 6.36,
+    "table": 54.7,
+    "table_caption": 0.0,
+    "table_footnote": 0.0,
+    "isolate_formula": 19.69,
+    "formula_caption": 0.0
+   },
+   "without_docstructbench_pages": {
+    "mAP": 15.82,
+    "AP50": 23.28,
+    "AP75": 16.59,
+    "pages_predicted": 1481
+   }
+  },
+  "training_data": {
+   "DocLayNet": "not disclosed (model card empty)",
+   "OmniDocBench": "not disclosed"
+  },
+  "licence": {
+   "code": "GPL-3.0-or-later",
+   "weights": "CC BY-NC-SA 4.0 (ModelScope card)"
+  },
+  "speed": {
+   "pages_per_s_median": 2.3,
+   "rounds": [
+    2.3,
+    1.99,
+    2.38
+   ],
+   "peak_vram_mib": 1000,
+   "batch": 1,
+   "timed": "file decode + pre-processing + model + the project's post-processing",
+   "threshold": null,
+   "precision": "FP32 (surya defaults)",
+   "input": "768x768"
+  }
+ }
+]

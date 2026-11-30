@@ -1,0 +1,402 @@
+[
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 6,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 8,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 4
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 5,
+  "real": 5,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 3,
+  "real": 2,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 1,
+  "n": 1,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 5,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 3
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 5,
+  "real": 1,
+  "annotation": 1,
+  "artefact": 3
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 10,
+  "real": 9,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 10,
+  "real": 8,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 11,
+  "real": 10,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 7,
+  "real": 7,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 3,
+  "real": 0,
+  "annotation": 1,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 10,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 4
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 9,
+  "real": 9,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 16,
+  "real": 16,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 2,
+  "n": 2,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 1,
+  "n": 2,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 5,
+  "real": 4,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 1,
+  "n": 1,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 4,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "pages": 2,
+  "n": 2,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "missed",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "pages": 3,
+  "n": 4,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "missed",
+  "pages": 3,
+  "n": 20,
+  "real": 17,
+  "annotation": 0,
+  "artefact": 3
+ }
+]

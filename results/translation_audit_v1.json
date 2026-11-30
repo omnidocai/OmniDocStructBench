@@ -1,0 +1,1002 @@
+[
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 1,
+  "annotation": 2,
+  "artefact": 5
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 10,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 10
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 8,
+  "pages": 3,
+  "real": 8,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 6,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "doclayout_yolo",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 9,
+  "pages": 3,
+  "real": 9,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 7,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 6
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 28,
+  "pages": 3,
+  "real": 28,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 1,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 3,
+  "annotation": 5,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 7,
+  "pages": 3,
+  "real": 7,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 4,
+  "pages": 3,
+  "real": 3,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 135,
+  "pages": 3,
+  "real": 134,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "docling_heron",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 7,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 3
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 13,
+  "pages": 3,
+  "real": 13,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 0,
+  "annotation": 1,
+  "artefact": 2
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 12,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 8
+ },
+ {
+  "model": "mineru",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 25,
+  "pages": 3,
+  "real": 23,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 5,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 5
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 8,
+  "pages": 3,
+  "real": 8,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 5,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 14,
+  "pages": 3,
+  "real": 12,
+  "annotation": 1,
+  "artefact": 1
+ },
+ {
+  "model": "mineru",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 5,
+  "pages": 3,
+  "real": 0,
+  "annotation": 5,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 7,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 5
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 3,
+  "annotation": 5,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 6,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 5
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_l",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 6,
+  "pages": 3,
+  "real": 4,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 4,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 13,
+  "pages": 3,
+  "real": 13,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 40,
+  "pages": 3,
+  "real": 32,
+  "annotation": 0,
+  "artefact": 8
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 6,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_m",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 61,
+  "pages": 3,
+  "real": 54,
+  "annotation": 7,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 9,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 8
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 7,
+  "pages": 3,
+  "real": 7,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 5,
+  "pages": 3,
+  "real": 5,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 5,
+  "pages": 3,
+  "real": 5,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 31,
+  "pages": 3,
+  "real": 31,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 6,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 6
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 6,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 57,
+  "pages": 3,
+  "real": 57,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayout_plus_l",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 5,
+  "pages": 3,
+  "real": 3,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 16,
+  "pages": 3,
+  "real": 16,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 5,
+  "pages": 3,
+  "real": 3,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 7,
+  "pages": 3,
+  "real": 7,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 8,
+  "pages": 3,
+  "real": 8,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayout_s",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 32,
+  "pages": 3,
+  "real": 30,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 5,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 5
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 4,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 3,
+  "annotation": 5,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 3
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 1,
+  "pages": 1,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 7,
+  "pages": 3,
+  "real": 5,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv3",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 3,
+  "annotation": 5,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 4,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 2
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 6,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 2,
+  "annotation": 2,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 5,
+  "annotation": 3,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 7,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 6
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 8,
+  "pages": 3,
+  "real": 8,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 5,
+  "pages": 3,
+  "real": 4,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 5,
+  "pages": 3,
+  "real": 1,
+  "annotation": 0,
+  "artefact": 4
+ },
+ {
+  "model": "pp_doclayoutv4",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 8,
+  "pages": 3,
+  "real": 0,
+  "annotation": 8,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "cross_column_merge",
+  "n": 7,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 7
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "duplicate",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "keep_as_text",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "missed",
+  "n": 3,
+  "pages": 3,
+  "real": 0,
+  "annotation": 0,
+  "artefact": 3
+ },
+ {
+  "model": "surya",
+  "dataset": "dln",
+  "type": "text_as_keep",
+  "n": 3,
+  "pages": 3,
+  "real": 2,
+  "annotation": 1,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "cross_column_merge",
+  "n": 3,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "duplicate",
+  "n": 6,
+  "pages": 3,
+  "real": 6,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "keep_as_text",
+  "n": 5,
+  "pages": 3,
+  "real": 5,
+  "annotation": 0,
+  "artefact": 0
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "missed",
+  "n": 4,
+  "pages": 3,
+  "real": 3,
+  "annotation": 0,
+  "artefact": 1
+ },
+ {
+  "model": "surya",
+  "dataset": "odb",
+  "type": "text_as_keep",
+  "n": 5,
+  "pages": 3,
+  "real": 4,
+  "annotation": 1,
+  "artefact": 0
+ }
+]
