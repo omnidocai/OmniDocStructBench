@@ -35,7 +35,7 @@ META = {
  "pp_doclayout_l": ("yes (same paper)", "not disclosed", "Apache-2.0", "Apache-2.0"),
  "pp_doclayout_plus_l": ("not disclosed (self-built dataset)", "not disclosed", "Apache-2.0", "Apache-2.0"),
  "pp_doclayoutv3": ("not disclosed (in-house 38k; initialised from plus-L)", "not disclosed (used as its evaluation set)", "Apache-2.0", "Apache-2.0"),
- "pp_doclayoutv4": ("not disclosed (no official model card or paper)", "not disclosed", "Apache-2.0 (our decode port)", "PaddlePaddle team's terms (redistributed by OmniDoc, N340)"),
+ "pp_doclayoutv4": ("not disclosed (no official model card or paper)", "not disclosed", "Apache-2.0 (our decode port)", "PaddlePaddle team's terms (redistributed by OmniDoc)"),
  "doclayout_yolo": ("not disclosed (DocSynth-300K + DocStructBench listed; DocLayNet has separate weights)", "not disclosed; 170 OmniDocBench pages are named docstructbench_* (see the column without them)", "AGPL-3.0", "Apache-2.0 (HF card)"),
  "docling_heron": ("yes (incl. train split; arXiv 2509.11720)", "not disclosed", "transformers Apache-2.0", "Apache-2.0"),
  "mineru": ("not disclosed (PP-DocLayoutV2: self-built 20k; weights byte-identical to Baidu's)", "not disclosed", "MinerU Open Source License", "Apache-2.0 (PaddlePaddle PP-DocLayoutV2)"),
