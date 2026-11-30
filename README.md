@@ -142,7 +142,7 @@ split is at home on it (DocLayNet: PP-DocLayout-S/M/L and Docling heron).
 | model | DocLayNet in training | OmniDocBench in training | code licence | weights licence |
 |---|---|---|---|---|
 | MinerU 4.0.12 layout (PP-DocLayoutV2) | not disclosed (PP-DocLayoutV2: self-built 20k; weights byte-identical to Baidu's) | not disclosed | MinerU Open Source License | Apache-2.0 (PaddlePaddle PP-DocLayoutV2) |
-| PP-DocLayoutV4 | not disclosed (no official model card or paper) | not disclosed | Apache-2.0 (our decode port) | PaddlePaddle team's terms (redistributed by OmniDoc, N340) |
+| PP-DocLayoutV4 | not disclosed (no official model card or paper) | not disclosed | Apache-2.0 (our decode port) | PaddlePaddle team's terms (redistributed by OmniDoc) |
 | Docling layout heron | yes (incl. train split; arXiv 2509.11720) | not disclosed | transformers Apache-2.0 | Apache-2.0 |
 | PP-DocLayout_plus-L | not disclosed (self-built dataset) | not disclosed | Apache-2.0 | Apache-2.0 |
 | DocLayout-YOLO (DocStructBench) | not disclosed (DocSynth-300K + DocStructBench listed; DocLayNet has separate weights) | not disclosed; 170 OmniDocBench pages are named docstructbench_* (see the column without them) | AGPL-3.0 | Apache-2.0 (HF card) |
