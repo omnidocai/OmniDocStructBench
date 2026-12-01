@@ -33,6 +33,56 @@ Each model runs as its project recommends: the score threshold of its documentat
 post-processing as its API applies it. The scores above are version 3 of the rules (below); the full tables with
 every failure count are in [results/translation_v3_board.md](results/translation_v3_board.md).
 
+## More data: ICDAR-2023 and WikiStruct (added 2026-12-01)
+
+Four more test sets, scored by the same ten models with the same mappings and the same rules (version 3). What the
+sets are and how they are scored is in [PROTOCOL_data_v2.md](PROTOCOL_data_v2.md), written before any model ran on them.
+
+- **ICDAR-2023 DocLayNet competition set**: 498 pages with released ground truth (reports, manuals, patents and
+  other), DocLayNet's 11 classes, CDLA-Permissive-1.0.
+- **WikiStruct v0** (ours): 415 pages typeset from Wikipedia in ten languages (en, zh, ja, ko, ar, ru, hi, de, fr,
+  es; Arabic right to left), in 1 to 3 columns, with pictures, tables, formulas, footnotes, headers and footers.
+  Every box is read from the laid-out page, so no person or model drew the labels. A hand check of 100 pages
+  (1,827 boxes) found 0.49 % label errors. A scan-like and a photo-like copy of the same pages test robustness.
+  CC BY-SA 4.0, like the Wikipedia text; every page names its article and revision.
+
+Translation-ready pages %, ranked by the mean of ICDAR-2023 and WikiStruct:
+
+| # | model | ICDAR-2023 | WikiStruct | WikiStruct, scan | WikiStruct, photo | mAP ICDAR-2023 | mAP WikiStruct |
+|---|---|---|---|---|---|---|---|
+| 1 | [MinerU 4.0.12 layout (PP-DocLayoutV2)](https://github.com/opendatalab/MinerU) | 79.52 | 92.29 | 91.81 | 87.47 | 30.94 | 48.13 |
+| 2 | [Docling layout heron](https://huggingface.co/docling-project/docling-layout-heron) | 81.73 | 88.67 | 88.67 | 85.54 | 56.23 | 62.67 |
+| 3 | [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4-ONNX) | 75.90 | 90.60 | 89.16 | 90.12 | 32.87 | 51.17 |
+| 4 | [DocLayout-YOLO (DocStructBench)](https://github.com/opendatalab/DocLayout-YOLO) | 70.48 | 94.22 | 92.29 | 90.60 | 32.98 | 46.34 |
+| 5 | [PP-DocLayout_plus-L](https://github.com/PaddlePaddle/PaddleX) | 69.68 | 91.33 | 89.64 | 86.75 | 26.88 | 51.08 |
+| 6 | [Surya 0.16.7 layout](https://github.com/datalab-to/surya) | 69.48 | 84.10 | 83.13 | 82.41 | 30.84 | 41.17 |
+| 7 | [PP-DocLayout-L](https://github.com/PaddlePaddle/PaddleX) | 61.04 | 79.76 | 79.76 | 80.96 | 24.97 | 50.34 |
+| 8 | [PP-DocLayoutV3](https://github.com/PaddlePaddle/PaddleX) | 64.06 | 71.57 | 68.92 | 69.16 | 33.40 | 47.17 |
+| 9 | [PP-DocLayout-M](https://github.com/PaddlePaddle/PaddleX) | 15.26 | 34.46 | 22.41 | 11.33 | 19.13 | 42.57 |
+| 10 | [PP-DocLayout-S](https://github.com/PaddlePaddle/PaddleX) | 10.24 | 20.72 | 17.11 | 11.33 | 18.37 | 38.43 |
+
+WikiStruct translation-ready pages % by language (pages per language in brackets):
+
+| model | ar (33) | de (49) | en (51) | es (52) | fr (38) | hi (26) | ja (34) | ko (49) | ru (44) | zh (39) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MinerU 4.0.12 layout (PP-DocLayoutV2) | 81.8 | 95.9 | 98.0 | 90.4 | 97.4 | 92.3 | 91.2 | 91.8 | 93.2 | 87.2 |
+| Docling layout heron | 69.7 | 93.9 | 94.1 | 92.3 | 84.2 | 92.3 | 94.1 | 87.8 | 90.9 | 82.1 |
+| PP-DocLayoutV4 | 51.5 | 95.9 | 98.0 | 94.2 | 100.0 | 92.3 | 97.1 | 89.8 | 93.2 | 84.6 |
+| DocLayout-YOLO (DocStructBench) | 72.7 | 95.9 | 100.0 | 94.2 | 100.0 | 100.0 | 97.1 | 91.8 | 90.9 | 97.4 |
+| PP-DocLayout_plus-L | 69.7 | 95.9 | 98.0 | 90.4 | 100.0 | 100.0 | 97.1 | 81.6 | 93.2 | 87.2 |
+| Surya 0.16.7 layout | 72.7 | 87.8 | 92.2 | 86.5 | 86.8 | 88.5 | 85.3 | 65.3 | 93.2 | 82.1 |
+| PP-DocLayout-L | 42.4 | 83.7 | 86.3 | 80.8 | 97.4 | 84.6 | 88.2 | 73.5 | 79.5 | 76.9 |
+| PP-DocLayoutV3 | 30.3 | 77.6 | 84.3 | 73.1 | 89.5 | 69.2 | 79.4 | 73.5 | 68.2 | 59.0 |
+| PP-DocLayout-M | 6.1 | 36.7 | 31.4 | 44.2 | 42.1 | 38.5 | 29.4 | 44.9 | 27.3 | 35.9 |
+| PP-DocLayout-S | 9.1 | 20.4 | 19.6 | 32.7 | 23.7 | 38.5 | 11.8 | 18.4 | 20.5 | 12.8 |
+
+All counts per set (text lost, missed blocks, cross-column merges, tables and formulas sent to translation) are in
+[results/data_v2_board.md](results/data_v2_board.md). The WikiStruct generator is in `scripts/wikigen/`.
+
+**Download WikiStruct v0** (page images, COCO labels, per-page source and picture credits; CC BY-SA 4.0): the
+[wikistruct-v0 release](https://github.com/omnidocai/OmniDocStructBench/releases/tag/wikistruct-v0) has the clean (145 MiB), scan (165 MiB) and photo (194 MiB)
+copies.
+
 ## Why not mAP
 
 COCO mAP scores each test set's own labelling conventions: Title against Section-header, one box per list item
@@ -188,3 +238,8 @@ OmniDocStructBench 按**文档翻译**的需要给版面检测模型打分：10 
 规则在算出第一个分数之前写定，每一类判错都抽页面人工核对。主指标是“可直接翻译的页面比例”：没有漏掉的文字、没有把文字当成图表、
 没有把表格公式图片当成文字、没有一个框跨两栏、没有同一段字两个框。各版本（v1 事先登记、v2 统一去重、v3 按审核结果修正）和
 全部审核数字都公开在本仓库。
+
+2026-12-01 新增四个测试集：ICDAR-2023 DocLayNet 比赛集（498 页），以及我们用维基百科排版生成的 WikiStruct v0（10 种语言 415 页，
+含阿拉伯文从右到左），外加它的扫描版和拍照版。WikiStruct 的每个框都直接取自排版结果，人工抽查 100 页 1,827 个框，标注错误率 0.49%；
+按 CC BY-SA 4.0 发布，每页注明文章和修订号。规则见 PROTOCOL_data_v2.md，在任何模型运行之前写定。数据包（干净、扫描、拍照三版）在
+[wikistruct-v0 发布页](https://github.com/omnidocai/OmniDocStructBench/releases/tag/wikistruct-v0)下载。
