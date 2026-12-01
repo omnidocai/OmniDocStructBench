@@ -1,7 +1,10 @@
 """OmniDocStructBench translation track, protocol v1 (PROTOCOL_translation.md): roles instead of classes, each model's
 operating output, the layout failures that hurt translation, translation-ready pages, text lost, reading order.
 
-    score_venv/bin/python -I score_translation.py dln|odb TAG PRED_JSON OUT_JSON [EXCLUDE_PREFIX]
+    score_venv/bin/python -I score_translation.py dln|odb|coco TAG PRED_JSON OUT_JSON [EXCLUDE_PREFIX]
+
+coco: any set labelled with DocLayNet's 11 classes in COCO form (the generated sets, wikigen/), read from the paths
+in TR_GT (coco_gt.json) and TR_PAGES (page directory); scored exactly like DocLayNet.
 
 OUT_JSON holds the totals and, for the audit, every page that fails the ready-page test with its flags (indexes into
 the page's ground truth and operating predictions). OmniDocBench pages and annotations stay on the build box.
@@ -33,7 +36,8 @@ DEDUPE = os.environ.get("TR_DEDUPE", "0") == "1"
 #    one line, run-in headings, vertical text lines, rotated pages, form fields).
 V3 = os.environ.get("TR_V3", "0") == "1"
 PAGE_DIR = {"dln": "/data/erase-v100/board/data/doclaynet_test/pages",
-            "odb": "/data/erase-v100/data/eval_layout/omnidocbench/images"}
+            "odb": "/data/erase-v100/data/eval_layout/omnidocbench/images",
+            "coco": os.environ.get("TR_PAGES", "")}
 
 
 def ink_mask(crop):
@@ -119,10 +123,10 @@ def side_by_side(a, b):
 
 def load_gt(dataset):
     """[(page id, width, height, image_path, [(role, box, weight, order)], [ignore boxes])]"""
-    roles = ROLES["gt_doclaynet" if dataset == "dln" else "gt_omnidocbench"]
+    roles = ROLES["gt_omnidocbench" if dataset == "odb" else "gt_doclaynet"]
     pages = []
-    if dataset == "dln":
-        gt = json.load(open(DLN_GT))
+    if dataset in ("dln", "coco"):
+        gt = json.load(open(DLN_GT if dataset == "dln" else os.environ["TR_GT"], encoding="utf-8"))
         cats = {c["id"]: c["name"] for c in gt["categories"]}
         by = {}
         for a in gt["annotations"]:
