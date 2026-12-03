@@ -1,0 +1,38 @@
+{
+ "source": "PaddleOCR-VL-1.8 model card, table image omnidocbench_v1.6.png (https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8, read 2026-12-03); end-to-end protocol of the official v1.6_full leaderboard; '+' rows taken by the vendor from the official leaderboard, '¶' from the PaddleOCR-VL-1.6 report, others evaluated locally by the vendor. Vendor-reported, not measured by us.",
+ "columns": ["overall", "text_edit", "formula_cdm", "table_teds", "table_teds_s", "read_order_edit"],
+ "groups": {
+  "specialized": [
+   ["DeepSeek-OCR", 87.00, 0.0859, 86.04, 83.53, 86.87, 0.1774],
+   ["HunyuanOCR+", 89.95, 0.088, 87.68, 91.01, 93.23, 0.171],
+   ["DeepSeek-OCR 2+", 90.25, 0.050, 91.84, 83.89, 87.75, 0.144],
+   ["GLM-OCR+", 95.22, 0.044, 97.18, 92.83, 95.39, 0.133],
+   ["HunyuanOCR-1.5", 95.40, 0.0341, 94.53, 95.07, 96.28, 0.1238],
+   ["MinerU2.5-Pro-2605+", 95.75, 0.036, 97.45, 93.42, 95.92, 0.120],
+   ["MiniCPM-OCR 1.0+", 96.44, 0.0316, 98.08, 94.40, 96.60, 0.1269],
+   ["OvisOCR3+", 96.69, 0.0258, 97.66, 94.99, 97.36, 0.1133],
+   ["Xiaomi-OCR-0", 96.85, 0.0313, 98.43, 95.26, 97.35, 0.1229],
+   ["TeleOCR+", 96.91, 0.0267, 96.59, 96.82, 98.18, 0.1184],
+   ["OXR-1.0+", 97.03, 0.0244, 96.93, 96.61, 98.44, 0.1216]
+  ],
+  "general": [
+   ["DeepSeek-V4.1-Flash", 90.69, 0.1063, 93.86, 88.83, 92.67, 0.1919],
+   ["MiniMax M3", 91.89, 0.0645, 91.93, 90.19, 94.05, 0.1489],
+   ["MiniMax M3.1 Flash", 92.17, 0.0549, 91.82, 90.17, 93.74, 0.1493],
+   ["Grok 4.6", 92.98, 0.0462, 92.85, 90.70, 93.75, 0.1459],
+   ["Claude Opus 5", 93.43, 0.0504, 94.49, 90.83, 94.21, 0.1352],
+   ["GLM-5.3-Flash", 93.53, 0.0483, 95.04, 90.38, 94.15, 0.1461],
+   ["Kimi K3", 93.86, 0.0464, 96.69, 89.51, 92.72, 0.1428],
+   ["GPT-6.1 Sol", 94.04, 0.0506, 95.03, 92.16, 95.48, 0.1351],
+   ["GPT-6 Astra", 94.31, 0.0475, 95.10, 92.58, 95.78, 0.1357],
+   ["Gemini 4 Argon", 94.49, 0.0421, 96.08, 91.60, 94.93, 0.1507],
+   ["Claude Opus 5.5", 94.64, 0.0449, 95.47, 92.93, 96.08, 0.1345],
+   ["Qwen3.8-Max-0902", 94.82, 0.0394, 95.69, 92.71, 95.60, 0.1353]
+  ],
+  "paddleocr_vl": [
+   ["PaddleOCR-VL-1.5 (from the 1.6 report)", 94.93, 0.038, 96.89, 91.67, 94.37, 0.130],
+   ["PaddleOCR-VL-1.6 (from the 1.6 report)", 96.33, 0.033, 97.49, 94.76, 97.11, 0.127],
+   ["PaddleOCR-VL-1.8", 97.44, 0.0258, 98.35, 96.56, 98.31, 0.1131]
+  ]
+ }
+}

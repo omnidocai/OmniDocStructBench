@@ -1,0 +1,26 @@
+{
+ "wiki": {
+  "n": 1500,
+  "img_tok_claude": 89.1,
+  "img_tok_qwen32": 70.0,
+  "answer_tok": 76.2
+ },
+ "wiki_mixed": {
+  "n": 972,
+  "img_tok_claude": 102.0,
+  "img_tok_qwen32": 79.6,
+  "answer_tok": 80.0
+ },
+ "lines": {
+  "n": 1450,
+  "img_tok_claude": 52.3,
+  "img_tok_qwen32": 43.2,
+  "answer_tok": 20.0
+ },
+ "formula": {
+  "n": 980,
+  "img_tok_claude": 37.1,
+  "img_tok_qwen32": 28.6,
+  "answer_tok": 51.3
+ }
+}

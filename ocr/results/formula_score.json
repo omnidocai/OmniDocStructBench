@@ -1,0 +1,222 @@
+{
+ "qwen": {
+  "all": {
+   "n": 980,
+   "acc": 97.11,
+   "exact": 74.6,
+   "bad": 32
+  },
+  "src|wiki": {
+   "n": 780,
+   "acc": 97.65,
+   "exact": 79.4,
+   "bad": 18
+  },
+  "cond|wiki|clean": {
+   "n": 260,
+   "acc": 97.84,
+   "exact": 80.8,
+   "bad": 5
+  },
+  "cond|wiki|scan": {
+   "n": 260,
+   "acc": 97.5,
+   "exact": 77.7,
+   "bad": 7
+  },
+  "cond|wiki|photo": {
+   "n": 260,
+   "acc": 97.61,
+   "exact": 79.6,
+   "bad": 6
+  },
+  "src|odb": {
+   "n": 200,
+   "acc": 95.0,
+   "exact": 56.0,
+   "bad": 14
+  },
+  "cond|odb|clean": {
+   "n": 200,
+   "acc": 95.0,
+   "exact": 56.0,
+   "bad": 14
+  }
+ },
+ "qwen_raw": {
+  "all": {
+   "n": 980,
+   "acc": 97.08,
+   "exact": 74.2,
+   "bad": 33
+  },
+  "src|wiki": {
+   "n": 780,
+   "acc": 97.6,
+   "exact": 78.8,
+   "bad": 18
+  },
+  "cond|wiki|clean": {
+   "n": 260,
+   "acc": 97.79,
+   "exact": 80.8,
+   "bad": 5
+  },
+  "cond|wiki|scan": {
+   "n": 260,
+   "acc": 97.42,
+   "exact": 76.9,
+   "bad": 7
+  },
+  "cond|wiki|photo": {
+   "n": 260,
+   "acc": 97.58,
+   "exact": 78.8,
+   "bad": 6
+  },
+  "src|odb": {
+   "n": 200,
+   "acc": 95.04,
+   "exact": 56.0,
+   "bad": 15
+  },
+  "cond|odb|clean": {
+   "n": 200,
+   "acc": 95.04,
+   "exact": 56.0,
+   "bad": 15
+  }
+ },
+ "PVL_formula": {
+  "all": {
+   "n": 980,
+   "acc": 97.19,
+   "exact": 74.6,
+   "bad": 32
+  },
+  "src|wiki": {
+   "n": 780,
+   "acc": 97.4,
+   "exact": 77.2,
+   "bad": 23
+  },
+  "cond|wiki|clean": {
+   "n": 260,
+   "acc": 97.51,
+   "exact": 77.7,
+   "bad": 8
+  },
+  "cond|wiki|scan": {
+   "n": 260,
+   "acc": 97.53,
+   "exact": 77.3,
+   "bad": 8
+  },
+  "cond|wiki|photo": {
+   "n": 260,
+   "acc": 97.16,
+   "exact": 76.5,
+   "bad": 7
+  },
+  "src|odb": {
+   "n": 200,
+   "acc": 96.39,
+   "exact": 64.5,
+   "bad": 9
+  },
+  "cond|odb|clean": {
+   "n": 200,
+   "acc": 96.39,
+   "exact": 64.5,
+   "bad": 9
+  }
+ },
+ "PVL_OCRprompt": {
+  "all": {
+   "n": 980,
+   "acc": 95.02,
+   "exact": 69.9,
+   "bad": 75
+  },
+  "src|wiki": {
+   "n": 780,
+   "acc": 94.94,
+   "exact": 72.4,
+   "bad": 61
+  },
+  "cond|wiki|clean": {
+   "n": 260,
+   "acc": 97.09,
+   "exact": 80.0,
+   "bad": 9
+  },
+  "cond|wiki|scan": {
+   "n": 260,
+   "acc": 93.55,
+   "exact": 67.3,
+   "bad": 28
+  },
+  "cond|wiki|photo": {
+   "n": 260,
+   "acc": 94.18,
+   "exact": 70.0,
+   "bad": 24
+  },
+  "src|odb": {
+   "n": 200,
+   "acc": 95.32,
+   "exact": 60.0,
+   "bad": 14
+  },
+  "cond|odb|clean": {
+   "n": 200,
+   "acc": 95.32,
+   "exact": 60.0,
+   "bad": 14
+  }
+ },
+ "OXR": {
+  "all": {
+   "n": 980,
+   "acc": 96.53,
+   "exact": 71.6,
+   "bad": 42
+  },
+  "src|wiki": {
+   "n": 780,
+   "acc": 96.65,
+   "exact": 73.8,
+   "bad": 29
+  },
+  "cond|wiki|clean": {
+   "n": 260,
+   "acc": 97.41,
+   "exact": 76.5,
+   "bad": 7
+  },
+  "cond|wiki|scan": {
+   "n": 260,
+   "acc": 96.8,
+   "exact": 73.1,
+   "bad": 9
+  },
+  "cond|wiki|photo": {
+   "n": 260,
+   "acc": 95.74,
+   "exact": 71.9,
+   "bad": 13
+  },
+  "src|odb": {
+   "n": 200,
+   "acc": 96.09,
+   "exact": 63.0,
+   "bad": 13
+  },
+  "cond|odb|clean": {
+   "n": 200,
+   "acc": 96.09,
+   "exact": 63.0,
+   "bad": 13
+  }
+ }
+}
