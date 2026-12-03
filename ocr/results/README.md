@@ -1,0 +1,1 @@
+Scores of the block-level OCR test (see ../README.md). general / mixed: character accuracy per condition and language; lines: real paper lines (numbers only); formula: LaTeX token accuracy; opus_subset: the 340-crop subset with Claude Opus 5.5 (agent test); cost_tokens: token counts per crop; vendor_omnidocbench_v16: quoted from the PaddleOCR-VL-1.8 model card.
