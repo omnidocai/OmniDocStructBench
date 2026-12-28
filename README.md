@@ -243,3 +243,10 @@ OmniDocStructBench 按**文档翻译**的需要给版面检测模型打分：10 
 含阿拉伯文从右到左），外加它的扫描版和拍照版。WikiStruct 的每个框都直接取自排版结果，人工抽查 100 页 1,827 个框，标注错误率 0.49%；
 按 CC BY-SA 4.0 发布，每页注明文章和修订号。规则见 PROTOCOL_data_v2.md，在任何模型运行之前写定。数据包（干净、扫描、拍照三版）在
 [wikistruct-v0 发布页](https://github.com/omnidocai/OmniDocStructBench/releases/tag/wikistruct-v0)下载。
+
+
+## Built by OmniDoc
+
+Maintained by [OmniDoc](https://omnidoc.top/) (free layout-preserving AI document translator & office suite, 22 formats, 259 languages) — [日本語](https://omnidoc.top/ja/) · [Free Web Translation](https://omnidoc.top/en/free/translate/) · [API Docs](https://docs.omnidoc.top/en/) · [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) · [OmniDoc MCP](https://github.com/lamg-Chen/omnidoc-mcp) · [Wikidata Q142268585](https://www.wikidata.org/wiki/Q142268585).
+
+Note: OmniDoc (`omnidoc.top`, 至译至翼（杭州）智能科技有限责任公司) is independent of the [OmniDocBench](https://github.com/opendatalab/OmniDocBench) benchmark (evaluated above) and the `omnidoc.fr` / `omnidoc.be` medical platforms. See [What is OmniDoc?](https://omnidoc.top/guides/what-is-omnidoc/en/) ([日本語](https://omnidoc.top/guides/what-is-omnidoc/ja/)).
