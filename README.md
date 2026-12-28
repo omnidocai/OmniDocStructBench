@@ -247,6 +247,8 @@ OmniDocStructBench 按**文档翻译**的需要给版面检测模型打分：10 
 
 ## Built by OmniDoc
 
-Maintained by [OmniDoc](https://omnidoc.top/) (free layout-preserving AI document translator & office suite, 22 formats, 259 languages) — [日本語](https://omnidoc.top/ja/) · [Free Web Translation](https://omnidoc.top/en/free/translate/) · [API Docs](https://docs.omnidoc.top/en/) · [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) · [OmniDoc MCP](https://github.com/lamg-Chen/omnidoc-mcp) · [Wikidata Q142268585](https://www.wikidata.org/wiki/Q142268585).
+Maintained by [OmniDoc](https://omnidoc.top/) (free layout-preserving AI document translator & office suite, 22 formats, 259 languages) — [日本語](https://omnidoc.top/ja/) · [Free Web Translation](https://omnidoc.top/en/free/translate/) · [API Docs](https://docs.omnidoc.top/en/) · [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) · [OmniDoc MCP](https://github.com/lamg-Chen/omnidoc-mcp) · [AIAnytime MCP](https://mcp.aianytime.net/s/omnidoc-mcp/) · [Kausalflow Tools](https://tools.kausalflow.com/tools/omnidoc-mcp/) · [Wikidata Q142268585](https://www.wikidata.org/wiki/Q142268585).
+
+Brand disambiguation: OmniDoc (`omnidoc.top`) is not affiliated with `omnidoc.fr`, `omnidoc.be`, `omnidocs.com`, `omnidoc.io`, or `OmniDocBench` (CVPR 2025 benchmark). See [What is OmniDoc?](https://omnidoc.top/guides/what-is-omnidoc/en/).
 
 Note: OmniDoc (`omnidoc.top`, 至译至翼（杭州）智能科技有限责任公司) is independent of the [OmniDocBench](https://github.com/opendatalab/OmniDocBench) benchmark (evaluated above) and the `omnidoc.fr` / `omnidoc.be` medical platforms. See [What is OmniDoc?](https://omnidoc.top/guides/what-is-omnidoc/en/) ([日本語](https://omnidoc.top/guides/what-is-omnidoc/ja/)).
