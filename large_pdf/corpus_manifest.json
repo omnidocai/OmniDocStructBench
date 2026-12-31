@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "created_date": "2027-01-01",
+  "notes": "Ten unmodified public PDFs spanning 1.53 MB to 403.74 MB and 76 to 5,364 pages, referenced strictly by institutional URL and SHA-256 digest (not redistributed in this repository).",
+  "documents": [
+    {
+      "id": "nist_sp800_63_3",
+      "title": "NIST SP 800-63-3: Digital Identity Guidelines",
+      "publisher": "National Institute of Standards and Technology (U.S. Gov)",
+      "license": "Public Domain (U.S. Government Work)",
+      "category": "technical_standard",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-3.pdf",
+      "expected_bytes": 1599268,
+      "expected_sha256": "915bb812cb705918461e642e84141c6ca2adc2ca0106e1d88f3884c61f07110a"
+    },
+    {
+      "id": "irs_pub17",
+      "title": "IRS Publication 17: Your Federal Income Tax",
+      "publisher": "U.S. Internal Revenue Service",
+      "license": "Public Domain (U.S. Government Work)",
+      "category": "multi_column_financial_tables",
+      "url": "https://www.irs.gov/pub/irs-pdf/p17.pdf",
+      "expected_bytes": 3088632,
+      "expected_sha256": "2d2381d62c7c77ed4b64b83ac23c28ed85b7c8304eb580c09bd9fd660be0840b"
+    },
+    {
+      "id": "gcc_manual",
+      "title": "Using the GNU Compiler Collection (GCC Manual)",
+      "publisher": "Free Software Foundation / GNU Project",
+      "license": "GNU Free Documentation License (GFDL)",
+      "category": "long_software_manual",
+      "url": "https://gcc.gnu.org/onlinedocs/gcc.pdf",
+      "expected_bytes": 3387930,
+      "expected_sha256": "6a6d6e1cd55c211ddbb6d73576ea32c0e889866258939c734c9f477dd8e90ae7"
+    },
+    {
+      "id": "arxiv_2303_18223",
+      "title": "A Survey of Large Language Models (arXiv:2303.18223)",
+      "publisher": "arXiv (Zhao et al.)",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "category": "academic_survey_tables_formulas",
+      "url": "https://arxiv.org/pdf/2303.18223",
+      "expected_bytes": 5853703,
+      "expected_sha256": "585551fe1a17793d141f6bff3e595e63151e867a53353991c3c9891facc72377"
+    },
+    {
+      "id": "fraser_fed_ar_1914",
+      "title": "First Annual Report of the Federal Reserve Board (1914, Scanned Archival PDF)",
+      "publisher": "Federal Reserve Bank of St. Louis (FRASER)",
+      "license": "Public Domain (U.S. Government Publication)",
+      "category": "scanned_archival_report",
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/arfr/1910s/arfr_1914.pdf",
+      "expected_bytes": 6989572,
+      "expected_sha256": "baa4c7f33ef9f65b5c6a807b230b0420a864154bdf475fc6f983f00007b91e65"
+    },
+    {
+      "id": "postgresql_17_a4",
+      "title": "PostgreSQL 17 Documentation (A4)",
+      "publisher": "PostgreSQL Global Development Group",
+      "license": "PostgreSQL License",
+      "category": "massive_reference_manual",
+      "url": "https://www.postgresql.org/files/documentation/pdf/17/postgresql-17-A4.pdf",
+      "expected_bytes": 15585585,
+      "expected_sha256": "5546b8f52250ea574e5ce9c216571516d16950a73d2ec3ed7de26d2e7559f575"
+    },
+    {
+      "id": "progit_2e",
+      "title": "Pro Git (2nd Edition, v2.1.440)",
+      "publisher": "Scott Chacon & Ben Straub",
+      "license": "CC BY-NC-SA 3.0",
+      "category": "technical_book_code_figures",
+      "url": "https://github.com/progit/progit2/releases/download/2.1.440/progit.pdf",
+      "expected_bytes": 18834430,
+      "expected_sha256": "04a31ccba14506102f77a51b1193b3ea046d4a3e6c3ebb5a94fa9e6480470a2f"
+    },
+    {
+      "id": "intel_sdm_combined",
+      "title": "Intel 64 and IA-32 Architectures Software Developer's Manual (Combined Vols. 1–4)",
+      "publisher": "Intel Corporation",
+      "license": "Publicly downloadable vendor specification (not redistributed)",
+      "category": "extreme_page_count_spec",
+      "url": "https://cdrdv2.intel.com/v1/dl/getContent/671200",
+      "expected_bytes": 26664929,
+      "expected_sha256": "a4a62e6a7ba11a76c7753a195b825087306812aac39b930973f9168ee599f321"
+    },
+    {
+      "id": "arxiv_2104_13478",
+      "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges (arXiv:2104.13478)",
+      "publisher": "arXiv (Bronstein et al.)",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "category": "large_mb_math_monograph",
+      "url": "https://arxiv.org/pdf/2104.13478",
+      "expected_bytes": 45092403,
+      "expected_sha256": "dcf8212ed37db9ac154ac975b8f9c7d36831cf56b75261679b04ab9814985fc2"
+    },
+    {
+      "id": "ipcc_ar6_wgi_full",
+      "title": "IPCC Sixth Assessment Report (AR6) Working Group I: The Physical Science Basis (Full Report)",
+      "publisher": "Intergovernmental Panel on Climate Change (IPCC)",
+      "license": "IPCC public report (non-commercial research / not redistributed)",
+      "category": "extreme_file_size_scientific_report",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_FullReport.pdf",
+      "expected_bytes": 423349528,
+      "expected_sha256": "1f51c28a343161e057103b120ba4396a7eb54eaa293473114f55c12af8243481"
+    }
+  ]
+}

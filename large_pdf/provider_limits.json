@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2027-01-01",
+  "notes": "Published hard document-translation limits taken strictly from each provider's own official documentation. Null means the provider's official documentation does not publish a hard cap on that dimension (or the tool is self-hosted / local-resource bounded). This file tests single-pass ingestion eligibility without manual PDF splitting.",
+  "providers": [
+    {
+      "id": "deepl_web_free",
+      "name": "DeepL Web (Free)",
+      "deployment": "cloud_web",
+      "max_size_mb": 5.0,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": 100000,
+      "bilingual_pdf_output": false,
+      "source_url": "https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits",
+      "source_note": "DeepL Help Center: Free account PDF limit 5 MB and 100,000 characters per file."
+    },
+    {
+      "id": "deepl_api_pro",
+      "name": "DeepL API Pro",
+      "deployment": "cloud_api",
+      "max_size_mb": 100.0,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": 5000000,
+      "bilingual_pdf_output": false,
+      "source_url": "https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits",
+      "source_note": "DeepL Help Center / API docs: API Pro PDF limit 100 MB and 5,000,000 characters per file."
+    },
+    {
+      "id": "google_cloud_v3",
+      "name": "Google Cloud Translation v3",
+      "deployment": "cloud_api",
+      "max_size_mb": 20.0,
+      "max_pages_native": 300,
+      "max_pages_scanned": 20,
+      "max_chars": null,
+      "bilingual_pdf_output": false,
+      "source_url": "https://docs.cloud.google.com/translate/docs/advanced/translate-documents",
+      "source_note": "Google Cloud Docs: 20 MB max; up to 300 pages for native digital PDF (isTranslateNativePdfOnly=true); 20 pages max for scanned PDFs."
+    },
+    {
+      "id": "azure_sync",
+      "name": "Azure AI Translator (Sync)",
+      "deployment": "cloud_api",
+      "max_size_mb": 10.0,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": null,
+      "bilingual_pdf_output": false,
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits",
+      "source_note": "Microsoft Learn: Synchronous single-file Document Translation limit 10 MB."
+    },
+    {
+      "id": "azure_async_blob",
+      "name": "Azure AI Translator (Async Blob)",
+      "deployment": "cloud_api",
+      "max_size_mb": 40.0,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": null,
+      "bilingual_pdf_output": false,
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits",
+      "source_note": "Microsoft Learn: Asynchronous batch Document Translation limit 40 MB per file (250 MB per batch)."
+    },
+    {
+      "id": "omnidoc_web_api",
+      "name": "OmniDoc (Web / REST API)",
+      "deployment": "cloud_web_api",
+      "max_size_mb": 500.0,
+      "max_pages_native": 3000,
+      "max_pages_scanned": 3000,
+      "max_chars": null,
+      "bilingual_pdf_output": true,
+      "source_url": "https://docs.omnidoc.top/en/api/service-limits/",
+      "source_note": "OmniDoc Developer Docs: 500 MB max upload, 3,000 pages per PDF online (built-in OCR shares the 3,000-page ceiling). Files >3,000 pages require OmniDoc Desktop or splitting."
+    },
+    {
+      "id": "omnidoc_desktop",
+      "name": "OmniDoc Desktop (Win/macOS/Linux)",
+      "deployment": "local_desktop",
+      "max_size_mb": null,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": null,
+      "bilingual_pdf_output": true,
+      "source_url": "https://docs.omnidoc.top/en/api/service-limits/",
+      "source_note": "OmniDoc Developer Docs: No hard page or MB cap; bounded by local RAM/disk."
+    },
+    {
+      "id": "babeldoc_cli",
+      "name": "BabelDOC / PDFMathTranslate-next (OSS CLI)",
+      "deployment": "self_hosted_cli",
+      "max_size_mb": null,
+      "max_pages_native": null,
+      "max_pages_scanned": null,
+      "max_chars": null,
+      "bilingual_pdf_output": true,
+      "source_url": "https://github.com/funstory-ai/BabelDOC",
+      "source_note": "Open-source self-hosted CLI: no fixed upload cap; bounded by local RAM/disk and configured external/local LLM/MT endpoint."
+    }
+  ]
+}

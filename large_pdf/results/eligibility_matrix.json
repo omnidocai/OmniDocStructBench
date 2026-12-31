@@ -1,0 +1,584 @@
+{
+  "verified_date": "2027-01-01",
+  "corpus_count": 10,
+  "pass_totals": {
+    "deepl_web_free": 0,
+    "deepl_api_pro": 7,
+    "google_cloud_v3": 3,
+    "azure_sync": 5,
+    "azure_async_blob": 8,
+    "omnidoc_web_api": 8,
+    "omnidoc_desktop": 10,
+    "babeldoc_cli": 10
+  },
+  "matrix": [
+    {
+      "id": "nist_sp800_63_3",
+      "title": "NIST SP 800-63-3: Digital Identity Guidelines",
+      "size_mb": 1.53,
+      "pages": 76,
+      "total_chars": 152105,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "chars 152,105 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "irs_pub17",
+      "title": "IRS Publication 17: Your Federal Income Tax",
+      "size_mb": 2.95,
+      "pages": 142,
+      "total_chars": 973526,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "chars 973,526 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "gcc_manual",
+      "title": "Using the GNU Compiler Collection (GCC Manual)",
+      "size_mb": 3.23,
+      "pages": 1269,
+      "total_chars": 3296722,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "chars 3,296,722 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "pages 1,269 > 300"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "arxiv_2303_18223",
+      "title": "A Survey of Large Language Models (arXiv:2303.18223)",
+      "size_mb": 5.58,
+      "pages": 144,
+      "total_chars": 860122,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 5.58 MB > 5 MB",
+            "chars 860,122 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "fraser_fed_ar_1914",
+      "title": "First Annual Report of the Federal Reserve Board (1914, Scanned Archival PDF)",
+      "size_mb": 6.67,
+      "pages": 216,
+      "total_chars": 868374,
+      "scanned_pages": 216,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 6.67 MB > 5 MB",
+            "chars 868,374 > 100,000"
+          ],
+          "is_scanned_doc": true
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "scanned 216 p > 20 p"
+          ],
+          "is_scanned_doc": true
+        },
+        "azure_sync": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": true
+        }
+      }
+    },
+    {
+      "id": "postgresql_17_a4",
+      "title": "PostgreSQL 17 Documentation (A4)",
+      "size_mb": 14.86,
+      "pages": 3120,
+      "total_chars": 7394962,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 14.86 MB > 5 MB",
+            "chars 7,394,962 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": false,
+          "reasons": [
+            "chars 7,394,962 > 5,000,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "pages 3,120 > 300"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": false,
+          "reasons": [
+            "size 14.86 MB > 10 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": false,
+          "reasons": [
+            "pages 3,120 > 3,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "progit_2e",
+      "title": "Pro Git (2nd Edition, v2.1.440)",
+      "size_mb": 17.96,
+      "pages": 501,
+      "total_chars": 881632,
+      "scanned_pages": 1,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 17.96 MB > 5 MB",
+            "chars 881,632 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "pages 501 > 300"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": false,
+          "reasons": [
+            "size 17.96 MB > 10 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "intel_sdm_combined",
+      "title": "Intel 64 and IA-32 Architectures Software Developer's Manual (Combined Vols. 1–4)",
+      "size_mb": 25.43,
+      "pages": 5364,
+      "total_chars": 13214773,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 25.43 MB > 5 MB",
+            "chars 13,214,773 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": false,
+          "reasons": [
+            "chars 13,214,773 > 5,000,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "size 25.43 MB > 20 MB",
+            "pages 5,364 > 300"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": false,
+          "reasons": [
+            "size 25.43 MB > 10 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": false,
+          "reasons": [
+            "pages 5,364 > 3,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "arxiv_2104_13478",
+      "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges (arXiv:2104.13478)",
+      "size_mb": 43.0,
+      "pages": 160,
+      "total_chars": 366368,
+      "scanned_pages": 0,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 43.00 MB > 5 MB",
+            "chars 366,368 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "size 43.00 MB > 20 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": false,
+          "reasons": [
+            "size 43.00 MB > 10 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": false,
+          "reasons": [
+            "size 43.00 MB > 40 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    },
+    {
+      "id": "ipcc_ar6_wgi_full",
+      "title": "IPCC Sixth Assessment Report (AR6) Working Group I: The Physical Science Basis (Full Report)",
+      "size_mb": 403.74,
+      "pages": 2409,
+      "total_chars": 13589079,
+      "scanned_pages": 2,
+      "verdicts": {
+        "deepl_web_free": {
+          "pass": false,
+          "reasons": [
+            "size 403.74 MB > 5 MB",
+            "chars 13,589,079 > 100,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "deepl_api_pro": {
+          "pass": false,
+          "reasons": [
+            "size 403.74 MB > 100 MB",
+            "chars 13,589,079 > 5,000,000"
+          ],
+          "is_scanned_doc": false
+        },
+        "google_cloud_v3": {
+          "pass": false,
+          "reasons": [
+            "size 403.74 MB > 20 MB",
+            "pages 2,409 > 300"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_sync": {
+          "pass": false,
+          "reasons": [
+            "size 403.74 MB > 10 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "azure_async_blob": {
+          "pass": false,
+          "reasons": [
+            "size 403.74 MB > 40 MB"
+          ],
+          "is_scanned_doc": false
+        },
+        "omnidoc_web_api": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "omnidoc_desktop": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        },
+        "babeldoc_cli": {
+          "pass": true,
+          "reasons": [],
+          "is_scanned_doc": false
+        }
+      }
+    }
+  ]
+}

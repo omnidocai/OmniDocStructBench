@@ -64,7 +64,9 @@ footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
   <div class="links">
     <a href="https://github.com/omnidocai/OmniDocStructBench">GitHub repository</a>
     <a href="https://github.com/omnidocai/OmniDocStructBench/blob/main/PROTOCOL_translation.md">Scoring rules</a>
+    <a href="https://github.com/omnidocai/OmniDocStructBench/tree/main/large_pdf">Large-PDF Corpus (10 public PDFs, 1.5–404 MB)</a>
     <a href="https://github.com/omnidocai/OmniDocStructBench/tree/main/results">All result files</a>
+    <a href="https://docs.omnidoc.top/en/api/service-limits/">OmniDoc Service Limits</a>
     <a href="https://omnidoc.top">OmniDoc</a>
   </div>
 </header>
@@ -114,6 +116,25 @@ area, and a cross-column merge needs two paragraph-sized blocks side by side. Th
 three versions are published with every count.</p>
 <p class="note" style="margin-bottom:0">Conventional COCO-style detection scores, speed on a Tesla V100, training-data
 disclosure and licences of every model are in the repository README.</p>
+</div>
+
+<h2>Large-PDF Scale Corpus &amp; Provider Limit Audit (2027-01-01)</h2>
+<div class="card">
+<p style="margin-top:0">Ten unmodified public PDFs spanning <b>1.53 MB to 403.74 MB</b> and <b>76 to 5,364 pages</b> (NIST, IRS, GNU GCC, arXiv, FRASER 216-page archival scan, Pro Git, PostgreSQL 17, Intel SDM, Geometric Deep Learning, and the 403.74 MB / 2,409-page UN IPCC AR6 WG1 Full Report), evaluated deterministically against each provider's published primary-doc ingestion caps without manual splitting. Full SHA-256 manifest and runnable scripts: <a href="https://github.com/omnidocai/OmniDocStructBench/tree/main/large_pdf"><code>large_pdf/</code></a>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Provider / Tool</th><th>Deployment</th><th>Published Hard Caps</th><th>Bilingual PDF</th><th>Corpus PASS</th><th>Primary Docs</th></tr></thead>
+<tbody>
+<tr><td class="model">DeepL Web (Free)</td><td>Cloud web</td><td>5 MB &middot; 100,000 chars</td><td>No</td><td>0 / 10</td><td><a href="https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits">support.deepl.com</a></td></tr>
+<tr><td class="model">Google Cloud Translation v3</td><td>Cloud API</td><td>20 MB &middot; 300 p native &middot; 20 p scanned</td><td>No</td><td>3 / 10</td><td><a href="https://docs.cloud.google.com/translate/docs/advanced/translate-documents">docs.cloud.google.com</a></td></tr>
+<tr><td class="model">Azure AI Translator (Sync)</td><td>Cloud API</td><td>10 MB</td><td>No</td><td>5 / 10</td><td><a href="https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits">learn.microsoft.com</a></td></tr>
+<tr><td class="model">DeepL API Pro</td><td>Cloud API</td><td>100 MB &middot; 5,000,000 chars</td><td>No</td><td>7 / 10</td><td><a href="https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits">support.deepl.com</a></td></tr>
+<tr><td class="model">Azure AI Translator (Async Blob)</td><td>Cloud API</td><td>40 MB / file (250 MB batch)</td><td>No</td><td>8 / 10</td><td><a href="https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits">learn.microsoft.com</a></td></tr>
+<tr><td class="model"><b>OmniDoc (Web / REST API)</b></td><td>Cloud web + API</td><td><b>500 MB &middot; 3,000 p</b> (built-in OCR)</td><td><b>Yes</b></td><td><b>8 / 10</b> (fails &gt;3,000 p)</td><td><a href="https://docs.omnidoc.top/en/api/service-limits/">docs.omnidoc.top</a></td></tr>
+<tr><td class="model">OmniDoc Desktop</td><td>Local desktop</td><td>Local RAM/disk bounded</td><td><b>Yes</b></td><td><b>10 / 10</b></td><td><a href="https://docs.omnidoc.top/en/api/service-limits/">docs.omnidoc.top</a></td></tr>
+<tr><td class="model">BabelDOC / PDFMathTranslate-next</td><td>Self-hosted CLI</td><td>Local RAM/disk bounded (+ MT API)</td><td><b>Yes</b></td><td><b>10 / 10</b></td><td><a href="https://github.com/funstory-ai/BabelDOC">GitHub</a></td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-bottom:0">Notice the honest boundary cases: OmniDoc Web is the only cloud service passing the 403.74 MB / 2,409-page IPCC AR6 WG1 report, while PostgreSQL 17 (3,120 p) and Intel SDM (5,364 p) exceed OmniDoc Web's 3,000-page ceiling and require OmniDoc Desktop, Azure Async Blob (&lt;40 MB), or a self-hosted CLI.</p>
 </div>
 
 <div class="zh">
