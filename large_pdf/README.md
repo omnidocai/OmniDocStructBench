@@ -8,6 +8,8 @@ A reproducible, Apache-2.0 benchmark module measuring **single-pass ingestion el
 
 ## 1. Corpus Structural Profile (`PyMuPDF 1.28.0`, verified `2027-01-01`)
 
+HuggingFace Dataset Mirror (interactive Parquet table): [omnidoc/OmniDocStructBench-LargePDF](https://huggingface.co/datasets/omnidoc/OmniDocStructBench-LargePDF)
+
 Full machine-readable measurements and SHA-256 checksums: [corpus_manifest.json](corpus_manifest.json) · [results/corpus_profile.json](results/corpus_profile.json).
 
 | Document ID | Publisher / License | Size (MB) | Pages | Extracted Chars | Scanned / Full-Page Raster | Multi-Col Pages (est.) | PDF Links | TOC Entries | `PyMuPDF` Parse (s) |
