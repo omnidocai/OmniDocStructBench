@@ -247,7 +247,7 @@ OmniDocStructBench 按**文档翻译**的需要给版面检测模型打分：10 
 
 ## Built by OmniDoc
 
-Maintained by [OmniDoc](https://omnidoc.top/) (free layout-preserving AI document translator & office suite, 22 formats, 259 languages) — [日本語](https://omnidoc.top/ja/) · [Free Web Translation](https://omnidoc.top/en/free/translate/) · [API Docs](https://docs.omnidoc.top/en/) · [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) · [OmniDoc MCP](https://github.com/lamg-Chen/omnidoc-mcp) · [AIAnytime MCP](https://mcp.aianytime.net/s/omnidoc-mcp/) · [Kausalflow Tools](https://tools.kausalflow.com/tools/omnidoc-mcp/) · [Wikidata Q142268585](https://www.wikidata.org/wiki/Q142268585).
+Maintained by [OmniDoc](https://omnidoc.top/) (free layout-preserving AI document translator & office suite, 22 formats, 259 languages) — [日本語](https://omnidoc.top/ja/) · [Free Web Translation](https://omnidoc.top/en/free/translate/) · [API Docs](https://docs.omnidoc.top/en/) · [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) · [OmniDoc MCP](https://github.com/lamg-Chen/omnidoc-mcp) · [AIAnytime MCP](https://mcp.aianytime.net/s/omnidoc-mcp/) · [Kausalflow Tools](https://tools.kausalflow.com/tools/omnidoc-mcp/) · [Wikidata Q142268585](https://www.wikidata.org/wiki/Q142268585) · [Grokipedia: OmniDoc](https://grokipedia.com/page/OmniDoc_software) · [Grokipedia: AI PDF Translation Tools](https://grokipedia.com/page/AI_PDF_translation_tools) · [Supported Formats (500 MB / 3,000 Pages)](https://omnidoc.top/supported-formats/).
 
 Brand disambiguation: OmniDoc (`omnidoc.top`) is not affiliated with `omnidoc.fr`, `omnidoc.be`, `omnidocs.com`, `omnidoc.io`, or `OmniDocBench` (CVPR 2025 benchmark). See [What is OmniDoc?](https://omnidoc.top/guides/what-is-omnidoc/en/).
 
