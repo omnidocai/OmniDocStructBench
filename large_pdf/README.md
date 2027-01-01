@@ -31,12 +31,16 @@ Generated deterministically by `python large_pdf/check_limits.py` from [provider
 
 | Provider / Tool | Deployment | Published Hard Caps | Bilingual PDF | Corpus PASS (Single Pass) | Primary Documentation |
 |---|---|---|---|---:|---|
+| AcademicTranslate (Free) | Cloud web | 30 pages / month | Interleaved PDF | **0 / 10** | [academictranslate.com](https://academictranslate.com/layout-preserving-pdf-translation.html) |
+| Doc2X (Free) | Cloud web | 20 MB · ~100 pages / month | Side-by-side reader | **1 / 10** *(only 76 p NIST)* | [doc2x.com/pdf-translator](https://doc2x.com/pdf-translator) |
+| Belin Doc (Free Account) | Cloud web | 100 MB · 500 pages / month | Yes | **5 / 10** *(fails >500 p)* | [belindoc.com](https://belindoc.com/tools/free-pdf-translator) |
+| Doc2X (Large PDF Paid Tier) | Cloud web | Up to 700 pages / file (paid credits/Pro) | Side-by-side reader | **6 / 10** *(fails 1,269–5,364 p)* | [doc2x.com/pdf-translator](https://doc2x.com/pdf-translator) |
 | DeepL Web (Free) | Cloud web | 5 MB · 100,000 chars | No | **0 / 10** | [support.deepl.com](https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits) |
 | Google Cloud Translation v3 | Cloud API | 20 MB · 300 p native · 20 p scanned | No | **3 / 10** | [docs.cloud.google.com](https://docs.cloud.google.com/translate/docs/advanced/translate-documents) |
 | Azure AI Translator (Sync) | Cloud API | 10 MB | No | **5 / 10** | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits) |
 | DeepL API Pro | Cloud API | 100 MB · 5,000,000 chars | No | **7 / 10** | [support.deepl.com](https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits) |
 | Azure AI Translator (Async Blob) | Cloud API | 40 MB / file (250 MB / batch) | No | **8 / 10** | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits) |
-| **OmniDoc (Web / REST API)** | Cloud web + API | **500 MB · 3,000 p** (built-in OCR) | **Yes** | **8 / 10** *(fails 3,120 p & 5,364 p)* | [omnidoc.top/translate-large-pdf/](https://omnidoc.top/translate-large-pdf/) · [Pricing & Quotas](https://omnidoc.top/pricing/#file-limits) · [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
+| **OmniDoc (Web / REST API)** | Cloud web + API ($0 Free / $4.99 packs / $6.99 Pro) | **500 MB · 3,000 p** (built-in OCR · PP-DocLayoutV4 90.43% #1) | **Yes (Side-by-Side + Clean Translated-Only)** | **8 / 10** *(fails 3,120 p & 5,364 p)* | [omnidoc.top/translate-large-pdf/](https://omnidoc.top/translate-large-pdf/) · [Pricing & Quotas](https://omnidoc.top/pricing/#file-limits) · [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
 | OmniDoc Desktop (Win/macOS/Linux) | Local desktop | Local RAM/disk bounded | **Yes** | **10 / 10** | [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
 | BabelDOC / PDFMathTranslate-next | Self-hosted CLI | Local RAM/disk bounded (+ external/local MT API) | **Yes** | **10 / 10** | [github.com/funstory-ai/BabelDOC](https://github.com/funstory-ai/BabelDOC) |
 
@@ -62,3 +66,5 @@ Contributions adding verified public-domain or open-license multilingual PDFs (J
 - **Large PDF, Tables, Math Formulas & Scanned OCR SDK Guide (`pip install omnidoc==0.1.10`):** [docs.omnidoc.top/en/guide/large-pdf-tables-ocr/](https://docs.omnidoc.top/en/guide/large-pdf-tables-ocr/) · [PyPI `omnidoc`](https://pypi.org/project/omnidoc/)
 - **Fix Misaligned Translated PDF Tables & Preserve Math Formulas (8 Locales):** [omnidoc.top/guides/translate-pdf-tables-formulas/](https://omnidoc.top/guides/translate-pdf-tables-formulas/)
 - **Translate arXiv PDFs & Native LaTeX Papers (9 Locales):** [omnidoc.top/guides/translate-arxiv-latex-pdf/](https://omnidoc.top/guides/translate-arxiv-latex-pdf/)
+
+- **Multilingual AI PDF Translator Hubs (9 Languages — Limits, Layout Accuracy & Pricing vs. Doc2X / DeepL / Google):** [EN](https://omnidoc.top/pdf-translator/) · [中文](https://omnidoc.top/pdf-translator/zh/) · [日本語](https://omnidoc.top/pdf-translator/ja/) · [DE](https://omnidoc.top/pdf-translator/de/) · [FR](https://omnidoc.top/pdf-translator/fr/) · [ES](https://omnidoc.top/pdf-translator/es/) · [KO](https://omnidoc.top/pdf-translator/ko/) · [RU](https://omnidoc.top/pdf-translator/ru/) · [PT](https://omnidoc.top/pdf-translator/pt/)
