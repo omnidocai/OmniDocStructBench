@@ -55,3 +55,10 @@ python large_pdf/check_limits.py
 ```
 
 Contributions adding verified public-domain or open-license multilingual PDFs (Japanese, Chinese, Arabic, European) or updating official provider limit citations in `provider_limits.json` are welcome via pull request.
+
+## Related Engineering Guides & SDK
+
+- **Official Service Limits & Quotas:** [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/)
+- **Large PDF, Tables, Math Formulas & Scanned OCR SDK Guide (`pip install omnidoc==0.1.10`):** [docs.omnidoc.top/en/guide/large-pdf-tables-ocr/](https://docs.omnidoc.top/en/guide/large-pdf-tables-ocr/) · [PyPI `omnidoc`](https://pypi.org/project/omnidoc/)
+- **Fix Misaligned Translated PDF Tables & Preserve Math Formulas (8 Locales):** [omnidoc.top/guides/translate-pdf-tables-formulas/](https://omnidoc.top/guides/translate-pdf-tables-formulas/)
+- **Translate arXiv PDFs & Native LaTeX Papers (9 Locales):** [omnidoc.top/guides/translate-arxiv-latex-pdf/](https://omnidoc.top/guides/translate-arxiv-latex-pdf/)
