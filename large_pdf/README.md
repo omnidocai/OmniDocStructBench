@@ -36,7 +36,7 @@ Generated deterministically by `python large_pdf/check_limits.py` from [provider
 | Azure AI Translator (Sync) | Cloud API | 10 MB | No | **5 / 10** | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits) |
 | DeepL API Pro | Cloud API | 100 MB · 5,000,000 chars | No | **7 / 10** | [support.deepl.com](https://support.deepl.com/hc/en-us/articles/360020582359-File-formats-and-limits) |
 | Azure AI Translator (Async Blob) | Cloud API | 40 MB / file (250 MB / batch) | No | **8 / 10** | [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/ai-services/translator/service-limits) |
-| **OmniDoc (Web / REST API)** | Cloud web + API | **500 MB · 3,000 p** (built-in OCR) | **Yes** | **8 / 10** *(fails 3,120 p & 5,364 p)* | [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
+| **OmniDoc (Web / REST API)** | Cloud web + API | **500 MB · 3,000 p** (built-in OCR) | **Yes** | **8 / 10** *(fails 3,120 p & 5,364 p)* | [omnidoc.top/translate-large-pdf/](https://omnidoc.top/translate-large-pdf/) · [Pricing & Quotas](https://omnidoc.top/pricing/#file-limits) · [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
 | OmniDoc Desktop (Win/macOS/Linux) | Local desktop | Local RAM/disk bounded | **Yes** | **10 / 10** | [docs.omnidoc.top/en/api/service-limits/](https://docs.omnidoc.top/en/api/service-limits/) |
 | BabelDOC / PDFMathTranslate-next | Self-hosted CLI | Local RAM/disk bounded (+ external/local MT API) | **Yes** | **10 / 10** | [github.com/funstory-ai/BabelDOC](https://github.com/funstory-ai/BabelDOC) |
 
